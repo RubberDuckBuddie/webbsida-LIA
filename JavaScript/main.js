@@ -1,3 +1,5 @@
+import { collectTechnologies } from "./technologies.js";
+import { renderLocationForm } from "./userLocationFunction.js";
 // ---------------- imports ------------------
 
 import store from './store.js';
@@ -8,9 +10,6 @@ let userLocation = store.location || 'None'; // Default location if not set in s
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
 
 // ---------------- Catch empy json ------------------
-import { distanceInKm } from "./distanceCalculator";
-import { collectTechnologies } from "./technologies";
-
 
 let internships = [];
 
@@ -65,10 +64,10 @@ function expiredInternships() {
       return deadline >= today; //Compares the todays date to the expiry date of the deadline
     });
 }
-  
-expiredInternships();
-document.body.innerHTML = createInternshipCard(internships);
 
+renderLocationForm();
+expiredInternships();
+document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
 // ---------------- Save internships to local storage ------------------
 
 function saveSettings() { // Save user settings to localStorage using store.js
