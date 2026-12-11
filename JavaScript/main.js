@@ -24,3 +24,31 @@ catch (error) {
   document.querySelector("body").innerHTML = html;
 }
 console.log(internships);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function ExpiredInternships() {
+
+  let today = new Date();   
+  today.setHours(0, 0, 0, 0); //makes the date avalible until 00.00 at midnight for the next date.
+
+  internships = internships.filter(internship => {  //filters through the internships individualobject and only shows what is returned true.
+
+    let deadline = new Date(internship.applicationDeadline);
+    return deadline >= today; //Compares the todays date to the expiry date of the deadline
+  });
+}  
