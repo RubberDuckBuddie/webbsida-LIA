@@ -1,5 +1,5 @@
-import { distanceInKm } from "./distanceCalculator";
-import { collectTechnologies } from "./technologies";
+import { collectTechnologies } from "./technologies.js";
+import { renderLocationForm } from "./userLocationFunction.js";
 
 
 let internships = [];
@@ -53,7 +53,7 @@ function expiredInternships() {
       return deadline >= today; //Compares the todays date to the expiry date of the deadline
     });
 }
-  
-expiredInternships();
-document.body.innerHTML = createInternshipCard(internships);
 
+renderLocationForm();
+expiredInternships();
+document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
