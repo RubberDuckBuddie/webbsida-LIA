@@ -26,7 +26,6 @@ catch (error) {
 console.log(internships);
 
 
-
 function createInternshipCard(internship) {
 
   return internship.map(({ title, company, city, applicationDeadline }) => `
@@ -39,4 +38,18 @@ function createInternshipCard(internship) {
   `).join('');
 }
 
+function ExpiredInternships() {
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0); //makes the date avalible until 00.00 at midnight for the next date.
+
+    internships = internships.filter(internship => {  //filters through the internships individualobject and only shows what is returned true.
+
+      let deadline = new Date(internship.applicationDeadline);
+      return deadline >= today; //Compares the todays date to the expiry date of the deadline
+    });
+}
+  
+ExpiredInternships();
 document.body.innerHTML = createInternshipCard(internships);
+
