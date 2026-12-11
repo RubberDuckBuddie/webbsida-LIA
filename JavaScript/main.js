@@ -8,8 +8,8 @@ let userLocation = store.location || 'None'; // Default location if not set in s
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
 
 // ---------------- Catch empy json ------------------
-import { distanceInKm } from "./distanceCalculator";
-import { collectTechnologies } from "./technologies";
+import { distanceInKm } from "./distanceCalculator.js";
+import { collectTechnologies } from "./technologies.js";
 
 
 let internships = [];
