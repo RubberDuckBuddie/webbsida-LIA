@@ -14,7 +14,7 @@ try {
     if (internships.length === 0) {
       let html = `<h1>Annonsfilen är tom.</h1>`;
       document.querySelector("body").innerHTML = html;
-    };
+    }
   }
 }
 catch (error) {
@@ -23,3 +23,4 @@ catch (error) {
 
   document.querySelector("body").innerHTML = html;
 }
+console.log(internships);
