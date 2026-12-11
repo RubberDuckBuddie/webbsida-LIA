@@ -28,11 +28,12 @@ console.log(internships);
 
 function createInternshipCard(internship) {
 
-  return internship.map(({ title, company, city, applicationDeadline }) => `
+  return internship.map(({ title, company, city, applicationDeadline, technologies }) => `
     <article class="card">
       <h3>${title}</h3>
       <p><b>${company}</b></p>
       <p>${city}</p>
+      <p>Tekniker: ${technologies.join(', ')}</p>
       <p>Sista ansökningsdag:${applicationDeadline}</p>
     </article>
   `).join('');
