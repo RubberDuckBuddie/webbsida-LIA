@@ -3,7 +3,9 @@ export function collectTechnologies(internships) {
   const allTechnologies = [];
 
   for (const internship of internships) {
-    console.log(internship.title, internship.technologies);
+    for (const technology of internship.technologies) {
+      allTechnologies.push(technology);
+    }
   }
 
   return allTechnologies;
