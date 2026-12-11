@@ -1,6 +1,15 @@
 import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
+// ---------------- imports ------------------
 
+import store from './store.js';
+
+// ------------------- declarations -------------------
+
+let userLocation = store.location || 'None'; // Default location if not set in store
+let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
+
+// ---------------- Catch empy json ------------------
 
 let internships = [];
 
@@ -29,14 +38,16 @@ catch (error) {
 }
 console.log(internships);
 
+// ---------------- Create internship cards ------------------
 
 function createInternshipCard(internship) {
 
-  return internship.map(({ title, company, city, applicationDeadline }) => `
+  return internship.map(({ title, company, city, applicationDeadline, technologies }) => `
     <article class="card">
       <h3>${title}</h3>
       <p><b>${company}</b></p>
       <p>${city}</p>
+      <p>Tekniker: ${technologies.join(', ')}</p>
       <p>Sista ansökningsdag:${applicationDeadline}</p>
     </article>
   `).join('');
@@ -47,7 +58,7 @@ function expiredInternships() {
     let today = new Date();
     today.setHours(0, 0, 0, 0); //makes the date avalible until 00.00 at midnight for the next date.
 
-    internships = internships.filter(internship => {  //filters through the internships individualobject and only shows what is returned true.
+    internships = internships.filter(internship => {  //filters through the internships individual object and only shows what is returned true.
 
       let deadline = new Date(internship.applicationDeadline);
       return deadline >= today; //Compares the todays date to the expiry date of the deadline
@@ -57,3 +68,11 @@ function expiredInternships() {
 renderLocationForm();
 expiredInternships();
 document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
+// ---------------- Save internships to local storage ------------------
+
+function saveSettings() { // Save user settings to localStorage using store.js
+  store.userLocation = userLocation;
+  store.chosenTechnologies = chosenTechnologies;
+
+  store.save(); // Save the store object to localStorage
+}

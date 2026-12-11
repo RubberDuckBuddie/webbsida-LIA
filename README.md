@@ -1,10 +1,4 @@
-# webbsida-LIA
+# webbsida-LIA - DEV
 A website for finding LIA internship
 
-
-Elliot
-++Madde
-Madde
-Purinut - branch test
-
-//Tove
+dev is our main developer branch. This is where we merge feature branches to main when we are done with a feature.
