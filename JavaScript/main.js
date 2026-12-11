@@ -8,6 +8,9 @@ let userLocation = store.location || 'None'; // Default location if not set in s
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
 
 // ---------------- Catch empy json ------------------
+import { distanceInKm } from "./distanceCalculator";
+import { collectTechnologies } from "./technologies";
+
 
 let internships = [];
 
@@ -40,21 +43,18 @@ console.log(internships);
 
 function createInternshipCard(internship) {
 
-  // maps out the chosen properties of the internship object and 
-  // returns them as a string to be displayed in the HTML document.
-  return internship.map(({ title, company, city, applicationDeadline }) => ` 
+  return internship.map(({ title, company, city, applicationDeadline, technologies }) => `
     <article class="card">
       <h3>${title}</h3>
       <p><b>${company}</b></p>
       <p>${city}</p>
+      <p>Tekniker: ${technologies.join(', ')}</p>
       <p>Sista ansökningsdag:${applicationDeadline}</p>
     </article>
   `).join('');
 }
 
-// ---------------- Expired internships are hidden ------------------
-
-function ExpiredInternships() {
+function expiredInternships() {
 
     let today = new Date();
     today.setHours(0, 0, 0, 0); //makes the date avalible until 00.00 at midnight for the next date.
@@ -66,7 +66,7 @@ function ExpiredInternships() {
     });
 }
   
-ExpiredInternships();
+expiredInternships();
 document.body.innerHTML = createInternshipCard(internships);
 
 // ---------------- Save internships to local storage ------------------
