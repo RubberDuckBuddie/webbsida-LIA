@@ -1,5 +1,6 @@
 import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
+import { renderHitCount } from "./hitCount.js"; // Get the function that shows the number of hits.
 // ---------------- imports ------------------
 
 import store from './store.js';
@@ -68,6 +69,7 @@ function expiredInternships() {
 renderLocationForm();
 expiredInternships();
 document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
+renderHitCount(internships.length); // Show how many internships are on the page right now.
 // ---------------- Save internships to local storage ------------------
 
 function saveSettings() { // Save user settings to localStorage using store.js
