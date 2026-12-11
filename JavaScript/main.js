@@ -1,3 +1,7 @@
+import { distanceInKm } from "./distanceCalculator";
+import { collectTechnologies } from "./technologies";
+
+
 let internships = [];
 
 try {
@@ -38,7 +42,7 @@ function createInternshipCard(internship) {
   `).join('');
 }
 
-function ExpiredInternships() {
+function expiredInternships() {
 
     let today = new Date();
     today.setHours(0, 0, 0, 0); //makes the date avalible until 00.00 at midnight for the next date.
@@ -50,6 +54,6 @@ function ExpiredInternships() {
     });
 }
   
-ExpiredInternships();
+expiredInternships();
 document.body.innerHTML = createInternshipCard(internships);
 
