@@ -24,3 +24,19 @@ catch (error) {
   document.querySelector("body").innerHTML = html;
 }
 console.log(internships);
+
+
+
+function createInternshipCard(internship) {
+
+  return internship.map(({ title, company, city, applicationDeadline }) => `
+    <article class="card">
+      <h3>${title}</h3>
+      <p><b>${company}</b></p>
+      <p>${city}</p>
+      <p>Sista ansökningsdag:${applicationDeadline}</p>
+    </article>
+  `).join('');
+}
+
+document.body.innerHTML = createInternshipCard(internships);
