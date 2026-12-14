@@ -7,7 +7,31 @@
   <link rel="stylesheet" href="./CSS/style.css">
 </head>
 <body>
-  <p>Hello, World!</p>
+
+  <header class="settings">
+    <h1>Liaplatser</h1>
+  <div class="userAdress"></div>
+
+  <!-- Filter by distance -->
+  <div class="distanceFilter">
+  <label for="maxDistance">Maxavstånd:</label>
+
+  <!-- Dropdown menu for selecting the maximum distance -->
+  <select id="maxDistance">
+    <option value="">Alla avstånd</option>
+    <option value="50">50 km</option>
+    <option value="100">100 km</option>
+    <option value="200">200 km</option>
+    <option value="400">400 km</option>
+    <option value="800">800 km</option>
+    <option value="1600">1600 km</option>
+  </select>
+  </div>
+
+  <!-- The number of hits is shown here. -->
+  <p class="hitCount"></p>
+  </header>
+  <section class="cardInternship"></section>
 
   <script type="module" src="./JavaScript/main.js"></script>
 </body>

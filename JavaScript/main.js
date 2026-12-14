@@ -1,6 +1,29 @@
-import { distanceInKm } from "./distanceCalculator.js";
-import { collectTechnologies } from "./technologies.js";
+// ---------------- imports ------------------
 
+import { collectTechnologies } from "./technologies.js";
+import { renderLocationForm } from "./userLocationFunction.js";
+import { renderHitCount } from "./hitCount.js"; // Get the function that shows the number of hits.
+
+import store from './store.js';
+
+// ------------------- declarations -------------------
+
+let userLocation = store.location || 'None'; // Default location if not set in store
+let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
+let maxDistance = null; // Default to null if not set in store
+
+const distanceSelect = document.querySelector("#maxDistance");
+
+distanceSelect.addEventListener("change", function() {
+  if (distanceSelect.value === "") {
+    maxDistance = null; // Reset to null if no distance is selected
+  } else {
+    maxDistance = Number(distanceSelect.value);
+  }
+
+  console.log("Maxavståndet är nu: ", maxDistance);
+});
+// ---------------- Catch empy json ------------------
 
 let internships = [];
 
@@ -29,6 +52,7 @@ catch (error) {
 }
 console.log(internships);
 
+// ---------------- Create internship cards ------------------
 
 function createInternshipCard(internship) {
 
@@ -36,9 +60,9 @@ function createInternshipCard(internship) {
     <article class="card">
       <h3>${title}</h3>
       <p><b>${company}</b></p>
-      <p>${city}</p>
+      <p>Stad: ${city}</p>
       <p>Tekniker: ${technologies.join(', ')}</p>
-      <p>Sista ansökningsdag:${applicationDeadline}</p>
+      <p>Sista ansökningsdag: ${applicationDeadline}</p>
     </article>
   `).join('');
 }
@@ -48,13 +72,22 @@ function expiredInternships() {
     let today = new Date();
     today.setHours(0, 0, 0, 0); //makes the date avalible until 00.00 at midnight for the next date.
 
-    internships = internships.filter(internship => {  //filters through the internships individualobject and only shows what is returned true.
+    internships = internships.filter(internship => {  //filters through the internships individual object and only shows what is returned true.
 
       let deadline = new Date(internship.applicationDeadline);
       return deadline >= today; //Compares the todays date to the expiry date of the deadline
     });
 }
-  
-expiredInternships();
-document.body.innerHTML = createInternshipCard(internships);
 
+renderLocationForm();
+expiredInternships();
+document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
+renderHitCount(internships.length); // Show how many internships are on the page right now.
+// ---------------- Save internships to local storage ------------------
+
+function saveSettings() { // Save user settings to localStorage using store.js
+  store.userLocation = userLocation;
+  store.chosenTechnologies = chosenTechnologies;
+
+  store.save(); // Save the store object to localStorage
+}
