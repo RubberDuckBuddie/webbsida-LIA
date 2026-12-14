@@ -24,6 +24,7 @@ distanceSelect.addEventListener("change", function() {
   }
   // temporarily log the maxDistance to verify it's being set correctly
   console.log("Maxavståndet är nu: ", maxDistance);
+  showFilteredInternships(); // Draw the cards again when km changes
 });
 // ---------------- Catch empy json ------------------
 
@@ -86,6 +87,8 @@ function expiredInternships() {
 // Store the original list of internships for distance calculations
 const allInternships = internships; 
 
+let homeLocation = null; // The users's home location, set when a city is found.
+
 function logDistances(cityName) {
   const city = cityName.trim().toLowerCase();
   const homeInternship = allInternships.find(internship =>
@@ -96,6 +99,9 @@ function logDistances(cityName) {
     console.log("Stad hittades inte:", cityName);
     return;
   }
+  homeLocation = homeInternship.location; // Remember where the user lives
+  showFilteredInternships(); // Draw the cards again with the filter
+
   // Log distances for each internship
   for (const internship of internships) {
     // Calculate the distance between the home internship and the current internship
@@ -105,11 +111,28 @@ function logDistances(cityName) {
     console.log(internship.city, Math.round(distance), "km");
   }
 }
+// Show the internship if its remote, if no max distance is chosen, or if its is close enough
+function shouldShowInternship(internship, distance) {
+  return internship.remote || maxDistance === null || distance <= maxDistance;
+}
+// Show only the internships thar pass the rule, and update the hit count.
+function showFilteredInternships() {
+  const filtered = internships.filter(internship => {
+    if (homeLocation === null) return true; // No city yet: show all
+    const distance = distanceInKm(homeLocation, internship.location);
+    return shouldShowInternship(internship, distance);
+  });
+
+  document.querySelector(".cardInternship").innerHTML = createInternshipCard(filtered);
+  renderHitCount(filtered.length);
+}
 
 expiredInternships();
 renderLocationForm(logDistances);
 document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
 renderHitCount(internships.length); // Show how many internships are on the page right now.
+
+
 // ---------------- Save internships to local storage ------------------
 
 function saveSettings() { // Save user settings to localStorage using store.js
