@@ -25,8 +25,9 @@ distanceSelect.addEventListener("change", function() {
     maxDistance = null; // Reset to null if no distance is selected
   } else {
     maxDistance = Number(distanceSelect.value);
-    saveSettings(); // Save the updated maxDistance to localStorage
   }
+  saveSettings(); // Save the updated maxDistance to localStorage
+  
   // temporarily log the maxDistance to verify it's being set correctly
   console.log("Maxavståndet är nu: ", maxDistance);
 });
