@@ -11,7 +11,19 @@ import store from './store.js';
 
 let userLocation = store.location || 'None'; // Default location if not set in store
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
+let maxDistance = null; // Default to null if not set in store
 
+const distanceSelect = document.querySelector("#maxDistance");
+
+distanceSelect.addEventListener("change", function() {
+  if (distanceSelect.value === "") {
+    maxDistance = null; // Reset to null if no distance is selected
+  } else {
+    maxDistance = Number(distanceSelect.value);
+  }
+
+  console.log("Maxavståndet är nu: ", maxDistance);
+});
 // ---------------- Catch empy json ------------------
 
 let internships = [];
@@ -49,9 +61,9 @@ function createInternshipCard(internship) {
     <article class="card">
       <h3>${title}</h3>
       <p><b>${company}</b></p>
-      <p>${city}</p>
+      <p>Stad: ${city}</p>
       <p>Tekniker: ${technologies.join(', ')}</p>
-      <p>Sista ansökningsdag:${applicationDeadline}</p>
+      <p>Sista ansökningsdag: ${applicationDeadline}</p>
     </article>
   `).join('');
 }
