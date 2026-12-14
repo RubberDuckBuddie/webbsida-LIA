@@ -1,11 +1,11 @@
-import { distanceInKm } from "./distanceCalculator";
-import { collectTechnologies } from "./technologies";
+import { distanceInKm } from "./distanceCalculator.js";
+import { collectTechnologies } from "./technologies.js";
 
 
 let internships = [];
 
 try {
-  const response = await fetch('internships.json');
+  const response = await fetch('./data/internships.json');
 
   if (!response.ok) {
     let html = `<h1>Kunde inte ladda annonsfilen.</h1>`;
