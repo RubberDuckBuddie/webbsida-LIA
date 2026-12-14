@@ -12,19 +12,25 @@ import store from './store.js';
 
 let userLocation = store.location || 'None'; // Default location if not set in store
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
-let maxDistance = null; // Default to null if not set in store
+let maxDistance = store.maxDistance ?? null; // Default to null if not set in store
 
 const distanceSelect = document.querySelector("#maxDistance");
+
+if (maxDistance !== null) {
+  distanceSelect.value = maxDistance; // Set the select value to the stored maxDistance if it exists
+}
 
 distanceSelect.addEventListener("change", function() {
   if (distanceSelect.value === "") {
     maxDistance = null; // Reset to null if no distance is selected
   } else {
     maxDistance = Number(distanceSelect.value);
+    saveSettings(); // Save the updated maxDistance to localStorage
   }
   // temporarily log the maxDistance to verify it's being set correctly
   console.log("Maxavståndet är nu: ", maxDistance);
 });
+
 // ---------------- Catch empy json ------------------
 
 let internships = [];
@@ -115,6 +121,7 @@ renderHitCount(internships.length); // Show how many internships are on the page
 function saveSettings() { // Save user settings to localStorage using store.js
   store.userLocation = userLocation;
   store.chosenTechnologies = chosenTechnologies;
+  store.maxDistance = maxDistance;
 
   store.save(); // Save the store object to localStorage
 }

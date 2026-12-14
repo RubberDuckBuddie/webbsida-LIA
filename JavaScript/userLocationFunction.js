@@ -14,6 +14,8 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
 
   document.querySelector(".userAdress").innerHTML = html; //grabs the element with the class "userAdress in HTML and replaces the contents in the element with the above HTML code."
 
+  document.querySelector('input[name="location"]').value = store.location || ""; //Sets the value of the input field to the stored location if it exists, otherwise sets it to an empty string.
+
   document.querySelector(".searchLocation").addEventListener("submit", formReader((formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
 
     store.location = formData.location.trim().toLowerCase();  // gives the value form the input with the name "location" to store.
