@@ -4,7 +4,7 @@ import { distanceInKm } from "./distanceCalculator.js";
 import { formReader } from "./formReader.js";
 
 
-export function renderLocationForm() {
+export function renderLocationForm(onLocationSubmit) {  //Creates a function that takes a callback function as an argument.
 
 
   let html = `<form class="searchLocation"><label>Vilken stad bor du i?
@@ -16,8 +16,9 @@ export function renderLocationForm() {
 
   document.querySelector(".searchLocation").addEventListener("submit", formReader((formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
 
-    store.location = formData.location;  // gives the value form the input with the name "location" to store.
+    store.location = formData.location.trim().toLowerCase();  // gives the value form the input with the name "location" to store.
     store.save();  //Saves the location object in store/localStorage.
+    onLocationSubmit(store.location); //Calls the callback function with the location as an argument.
 
   }));
 }

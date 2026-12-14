@@ -4,6 +4,10 @@ import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
 import { renderHitCount } from "./hitCount.js"; // Get the function that shows the number of hits.
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
+import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
+import "./tabs.js";
+
+// ---------------- imports ------------------
 
 import store from './store.js';
 
@@ -23,7 +27,7 @@ distanceSelect.addEventListener("change", function () {
   } else {
     maxDistance = Number(distanceSelect.value);
   }
-
+  // temporarily log the maxDistance to verify it's being set correctly
   console.log("Maxavståndet är nu: ", maxDistance);
 });
 // ---------------- Catch empy json ------------------
@@ -136,8 +140,33 @@ function expiredInternships() {
     });
 }
 
-renderLocationForm();
+// ---------------- Log distances ------------------
+
+// Store the original list of internships for distance calculations
+const allInternships = internships; 
+
+function logDistances(cityName) {
+  const city = cityName.trim().toLowerCase();
+  const homeInternship = allInternships.find(internship =>
+    internship.city.toLowerCase() === city
+  );
+  // If the city is not found, log a message and return early
+  if (!homeInternship) {
+    console.log("Stad hittades inte:", cityName);
+    return;
+  }
+  // Log distances for each internship
+  for (const internship of internships) {
+    // Calculate the distance between the home internship and the current internship
+    const distance = distanceInKm(homeInternship.location, internship.location);
+    
+    // temporarily log the distance to verify it's being calculated correctly
+    console.log(internship.city, Math.round(distance), "km");
+  }
+}
+
 expiredInternships();
+renderLocationForm(logDistances);
 document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
 renderHitCount(internships.length); // Show how many internships are on the page right now.
 
