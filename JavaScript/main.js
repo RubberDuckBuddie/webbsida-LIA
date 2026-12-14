@@ -2,6 +2,8 @@ import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
 import { renderHitCount } from "./hitCount.js"; // Get the function that shows the number of hits.
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
+import "./tabs.js";
+
 // ---------------- imports ------------------
 
 import store from './store.js';
