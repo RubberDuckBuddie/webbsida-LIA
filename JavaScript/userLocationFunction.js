@@ -16,7 +16,7 @@ export function renderLocationForm() {
 
   document.querySelector(".searchLocation").addEventListener("submit", formReader((formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
 
-    store.location = formData.location;  // gives the value form the input with the name "location" to store.
+    store.location = formData.location.trim().toLowerCase();  // gives the value form the input with the name "location" to store.
     store.save();  //Saves the location object in store/localStorage.
 
   }));
