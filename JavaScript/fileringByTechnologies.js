@@ -1,14 +1,43 @@
+export function filteringByTechnologies(technologies) {
 
-function createFilterOptions() {
+  // removes duplicates from the array of technologies and 
+  // returns a new array with unique values
+  const uniqueTechnologies = [...new Set(technologies)];
 
-  return allTechnologies.map(({ technology }) => `
-    
-    
-    `).join('');
-};
+  return `
+    ${uniqueTechnologies.map(technology => `
+      <label class="filterLabel">
+        <input type="checkbox" value="${technology}">
+        ${technology}
+      </label>
+    `).join('')}
 
-// Hämta ut alla technologies från JSON-filen.
-// Skapa en lista med unika technologies.
-// Rendera radiobuttons från den listan.
-// Lyssna på change på radioknapparna.
-// Filtrera annonserna med Array.filter().;
+    <button class="applyFilter">
+      Visa resultat
+    </button>
+  `;
+}
+
+
+// Shows the internships that match any of the selected technologies. 
+// If no technologies are selected, it shows all internships.
+export function filterInternships(
+  internships,
+  selectedTechnologies
+) {
+  if (selectedTechnologies.length === 0) {
+    return internships;
+  }
+
+  return internships.filter(
+    internship =>
+
+      selectedTechnologies.some(
+        technology =>
+
+          internship.technologies.includes(
+            technology
+          )
+      )
+  );
+} 
