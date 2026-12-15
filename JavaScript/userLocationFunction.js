@@ -14,11 +14,38 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
 
   document.querySelector(".userAdress").innerHTML = html; //grabs the element with the class "userAdress in HTML and replaces the contents in the element with the above HTML code."
 
+  document.querySelector('input[name="location"]').value = store.location || ""; //Sets the value of the input field to the stored location if it exists, otherwise sets it to an empty string.
+
   document.querySelector(".searchLocation").addEventListener("submit", formReader((formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
 
     store.location = formData.location.trim().toLowerCase();  // gives the value form the input with the name "location" to store.
     store.save();  //Saves the location object in store/localStorage.
     onLocationSubmit(store.location); //Calls the callback function with the location as an argument.
 
+    geocoding(); //calling the function below.
   }));
+}
+
+
+//function that connects geocoding api to search for the coordinates for the city with try catch
+async function geocoding() { 
+  try {
+    const geocode = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${store.location}&count=10&language=en&format=json&countryCode=SE`);
+
+    if (!geocode.ok) {
+      let html = `<h1>Något gick fel :/</h1>`;  
+
+      document.querySelector(".searchLocation").innerHTML = html;
+    }
+    else {
+      let geocodeFile = await geocode.json();
+      console.log(geocodeFile);
+    }
+  }
+  catch (error) {
+    console.log(error);
+    let html = `<h1>Något gick fel.</h1>`;
+
+    document.querySelector(".searchLocation").innerHTML = html;
+  }
 }

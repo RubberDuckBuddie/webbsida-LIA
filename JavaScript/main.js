@@ -15,21 +15,27 @@ import store from './store.js';
 
 let userLocation = store.location || 'None'; // Default location if not set in store
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
-let maxDistance = null; // Default to null if not set in store
+let maxDistance = store.maxDistance ?? null; // Default to null if not set in store
 
 const distanceSelect = document.querySelector("#maxDistance");
 
-// ------------------- event listener for max distance -------------------
+if (maxDistance !== null) {
+  distanceSelect.value = maxDistance; // Set the select value to the stored maxDistance if it exists
+}
 
-distanceSelect.addEventListener("change", function () {
+distanceSelect.addEventListener("change", function() {
   if (distanceSelect.value === "") {
     maxDistance = null; // Reset to null if no distance is selected
   } else {
     maxDistance = Number(distanceSelect.value);
   }
+  saveSettings(); // Save the updated maxDistance to localStorage
+  
   // temporarily log the maxDistance to verify it's being set correctly
   console.log("Maxavståndet är nu: ", maxDistance);
+  showFilteredInternships(); // Draw the cards again when km changes
 });
+
 // ---------------- Catch empy json ------------------
 
 let internships = [];
@@ -145,6 +151,8 @@ function expiredInternships() {
 // Store the original list of internships for distance calculations
 const allInternships = internships; 
 
+let homeLocation = null; // The users's home location, set when a city is found.
+
 function logDistances(cityName) {
   const city = cityName.trim().toLowerCase();
   const homeInternship = allInternships.find(internship =>
@@ -155,6 +163,9 @@ function logDistances(cityName) {
     console.log("Stad hittades inte:", cityName);
     return;
   }
+  homeLocation = homeInternship.location; // Remember where the user lives
+  showFilteredInternships(); // Draw the cards again with the filter
+
   // Log distances for each internship
   for (const internship of internships) {
     // Calculate the distance between the home internship and the current internship
@@ -163,6 +174,21 @@ function logDistances(cityName) {
     // temporarily log the distance to verify it's being calculated correctly
     console.log(internship.city, Math.round(distance), "km");
   }
+}
+// Show the internship if its remote, if no max distance is chosen, or if it is close enough
+function shouldShowInternship(internship, distance) {
+  return internship.remote || maxDistance === null || distance <= maxDistance;
+}
+// Show only the internships that pass the rule, and update the hit count.
+function showFilteredInternships() {
+  const filtered = internships.filter(internship => {
+    if (homeLocation === null) return true; // No city yet: show all
+    const distance = distanceInKm(homeLocation, internship.location);
+    return shouldShowInternship(internship, distance);
+  });
+
+  document.querySelector(".cardInternship").innerHTML = createInternshipCard(filtered);
+  renderHitCount(filtered.length);
 }
 
 expiredInternships();
@@ -175,6 +201,7 @@ renderHitCount(internships.length); // Show how many internships are on the page
 function saveSettings() { // Save user settings to localStorage using store.js
   store.userLocation = userLocation;
   store.chosenTechnologies = chosenTechnologies;
+  store.maxDistance = maxDistance;
 
   store.save(); // Save the store object to localStorage
 }
