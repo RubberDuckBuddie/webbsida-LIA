@@ -2,60 +2,95 @@
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+/* ----------- header ----------- */
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.3rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: normal;
+  color: rgb(24, 24, 26);
+}
+
 body {
     font-size: 1.2rem;
     margin: 0;
 }
 
-/* Styling for the internship cards */
-.card {
-padding: 25px;
-border: 3px solid rgb(106, 142, 196);
-border-radius: 10px;
-max-width: 90%;
-display: flex;
-flex-direction: column;
-margin: 0 auto;
-margin-top: 15px;
+/* This is the styling for the header */
+.settings {
+  background-color: rgb(175, 200, 236);
+  padding: 2rem 0;
+  border-bottom: 3px solid rgb(106, 142, 196);
 }
 
-.cardInternship {
-  padding: 1.2rem;
-}
-
-/* Styling for the header */
-header {
+/* This is the styling for the header content*/
+.container {
+  max-width: 900px;
   margin: 0 auto;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  font-size: 1.5rem;
-  background-color: rgb(106, 142, 196);
-  padding: 1.2rem;
+  padding: 0 1rem;
+}
+
+/* This is the styling for the search controls, 
+and groups them together for a more professional look */
+.search-controls {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
  /* Styling for the input field of userPosition */
-  .searchLocation input {
-    padding: 5px;
-    margin-left: 10px;
-    font-size: 1.5rem;
-  }
+ .searchLocation input {
+  padding: 5px;
+  /* margin-left: 10px; */
+  font-size: 1rem;
+  /* display: flex;
+  flex-direction: column; */
+ }
 
- /* Styling for the submit button of userPosition */
+
+  /* Styling for the submit button of userPosition */
   .submit {
-    padding: 5px;
-    font-size: 1.3rem;
-    margin: 4px;
+  background: #4a76c7;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
   }
 
-  /* Styling for the dropdown menu for max distance */
-  #maxDistance {
-    padding: 5px;
-    font-size: 1.3rem;
-    margin: 4px;
-    margin-top: 10px;
-    margin-bottom: 20px;
-  }
+/* Styling for the dropdown menu for max distance */
+#maxDistance {
+  padding: 5px;
+  font-size: 1rem;
+  margin: 4px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Filtering -------- */
+
+.filterButton,
+.applyFilter {
+  background: #4a76c7;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  cursor: pointer;
+} 
 
   /* Styling for the filter panel */
 .filterPanel {
@@ -64,6 +99,7 @@ header {
   margin-top: 1rem;
 }
 
+/* Further styling for the options in the filter panel */
 .filterLabel {
   display: flex;
   align-items: flex-start;
@@ -74,17 +110,72 @@ header {
   /* Prevents words from being split across columns */
 }
 
+/* Styling for the checkboxes in the filter panel */
 .filterLabel input[type="checkbox"] {
-  margin-top: 0.50rem;
+  margin-top: 0.38rem;
   flex-shrink: 0;
 }
 
-.applyFilter {
-  column-span: all;
-  size: 1.2rem;
-  padding: 0.5rem;
-  margin-top: 1rem;
+/* Hover effects for buttons and options */
+.filterButton:hover,
+.submit:hover,
+#maxDistance:hover,
+#tabInternship:hover,
+#tabPreviousLIA:hover {
+  color: white;
+  background: #365fa8;
+  cursor: pointer;
 }
+
+/* ----------- main ----------- */
+
+/* This is the styling for the main content area with hitCount and tabs */
+main {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Styling for hitCount and tabs */
+.results {
+  max-width: 90%;
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+#tabInternship,
+#tabPreviousLIA {
+  padding: 5px;
+  font-size: 1rem;
+}
+
+/* ----------- body ----------- */
+
+/* Styling for the internship cards in body*/
+.card {
+padding: 0 1rem;
+border: 3px solid rgb(106, 142, 196);
+border-radius: 10px;
+max-width: 90%;
+display: flex;
+flex-direction: column;
+margin: 1rem;
+margin-top: 15px;
+}
+
+/* Adjusts the layout of the deadline information 
+to make it more readable on smaller screens */
+.deadline .label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* ----------- Media Queries ----------- */
 
 /* changes layout based on screen-size */
 @media (min-width: 768px) {
@@ -93,11 +184,7 @@ header {
     margin: 0 auto;
   }
 
-  .settings {
-    padding-left: 5rem;
-    padding-bottom: 3rem;
-  }
-
+  /* Adjusting filter panel layout with number of columns */
   .filterPanel {
     column-count: 4;
     column-gap: 1.5rem;
@@ -105,11 +192,21 @@ header {
     padding: 0.5rem;
   }
 
-  .applyFilter {
-    column-span: all;
-    size: 1.2rem;
-    padding: 0.5rem;
-    margin-top: 2rem;
+/* Styling for hitCount and tabs */
+.results {
+  max-width: 90%;
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+  /* Adjusts the layout of the deadline information 
+  to make it more readable on smaller screens */
+  .deadline .label {
+    display: inline-block;
   }
 }
 
@@ -117,11 +214,6 @@ header {
   .cardInternship {
     max-width: 900px;
     margin: 0 auto;
-  }
-
-  .settings {
-    padding-left: 7rem;
-    padding-bottom: 3.2rem;
   }
 
   .filterPanel {

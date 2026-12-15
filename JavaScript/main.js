@@ -129,7 +129,10 @@ function createInternshipCard(internship) {
       <p><b>${company}</b></p>
       <p>Stad: ${city}</p>
       <p>Tekniker: ${technologies.join(', ')}</p>
-      <p>Sista ansökningsdag: ${applicationDeadline}</p>
+      <p class="deadline">
+        <span class="label">Sista ansökningsdag:</span>
+        <span class="date">${applicationDeadline}</span>
+      </p>
     </article>
   `).join('');
 }
