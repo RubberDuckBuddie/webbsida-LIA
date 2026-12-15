@@ -39,7 +39,14 @@ async function geocoding() {
     }
     else {
       let geocodeFile = await geocode.json();
-      console.log(geocodeFile);
+     
+
+      store.coordinates = {
+        latitude: geocodeFile.results[0].latitude,  //goes to the api, their array is called results, it collects the information from the first element and looks for latitude.
+        longitude: geocodeFile.results[0].longitude
+      };
+      store.save();
+
     }
   }
   catch (error) {
