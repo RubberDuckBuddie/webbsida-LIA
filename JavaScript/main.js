@@ -1,6 +1,9 @@
+// ---------------- imports ------------------
+
 import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
 import { renderHitCount } from "./hitCount.js"; // Get the function that shows the number of hits.
+import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
 import "./tabs.js";
 
@@ -38,7 +41,7 @@ distanceSelect.addEventListener("change", function() {
 let internships = [];
 
 try {
-  const response = await fetch('internships.json');
+  const response = await fetch('./data/internships.json');
 
   if (!response.ok) {
     let html = `<h1>Kunde inte ladda annonsfilen.</h1>`;
@@ -60,7 +63,61 @@ catch (error) {
 
   document.querySelector("body").innerHTML = html;
 }
-console.log(internships);
+
+// ------------------- filtering -------------------
+
+const filterButton =
+  document.querySelector(".filterButton");
+const filterPanel =
+  document.querySelector(".filterPanel");
+
+
+const allTechnologies = collectTechnologies(internships);
+
+filterPanel.innerHTML =
+  filteringByTechnologies(allTechnologies);
+const applyFilterButton =
+  document.querySelector(".applyFilter");
+
+
+// Opens and closes the filter panel when the filter button is clicked.
+filterButton.addEventListener("click", () => {
+
+  filterPanel.hidden =
+    !filterPanel.hidden;
+
+});
+
+// Applies the selected filters when the "apply filter" button is clicked.
+applyFilterButton.addEventListener("click", () => {
+
+  const checkedBoxes =
+    document.querySelectorAll(
+      '.filterPanel input[type="checkbox"]:checked'
+    );
+
+  const selectedTechnologies =
+    [...checkedBoxes].map(
+      checkbox => checkbox.value
+    );
+
+  const filteredInternships =
+    filterInternships(
+      internships,
+      selectedTechnologies
+    );
+
+  document.querySelector(".cardInternship").innerHTML =
+    createInternshipCard(filteredInternships);
+
+  //  Updates the hit count to show how many internships match the selected filters.
+  renderHitCount(filteredInternships.length);
+
+  // Saves the user's filtration choices to localStorage using store.js
+  store.chosenTechnologies = selectedTechnologies;
+  store.save(); // Save the store object to localStorage
+
+});
 
 // ---------------- Create internship cards ------------------
 
@@ -72,7 +129,10 @@ function createInternshipCard(internship) {
       <p><b>${company}</b></p>
       <p>Stad: ${city}</p>
       <p>Tekniker: ${technologies.join(', ')}</p>
-      <p>Sista ansökningsdag: ${applicationDeadline}</p>
+      <p class="deadline">
+        <span class="label">Sista ansökningsdag:</span>
+        <span class="date">${applicationDeadline}</span>
+      </p>
     </article>
   `).join('');
 }
@@ -138,7 +198,6 @@ expiredInternships();
 renderLocationForm(logDistances);
 document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
 renderHitCount(internships.length); // Show how many internships are on the page right now.
-
 
 // ---------------- Save internships to local storage ------------------
 
