@@ -111,11 +111,11 @@ function logDistances(cityName) {
     console.log(internship.city, Math.round(distance), "km");
   }
 }
-// Show the internship if its remote, if no max distance is chosen, or if its is close enough
+// Show the internship if its remote, if no max distance is chosen, or if it is close enough
 function shouldShowInternship(internship, distance) {
   return internship.remote || maxDistance === null || distance <= maxDistance;
 }
-// Show only the internships thar pass the rule, and update the hit count.
+// Show only the internships that pass the rule, and update the hit count.
 function showFilteredInternships() {
   const filtered = internships.filter(internship => {
     if (homeLocation === null) return true; // No city yet: show all
