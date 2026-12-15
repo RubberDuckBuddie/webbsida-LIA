@@ -22,5 +22,30 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
     store.save();  //Saves the location object in store/localStorage.
     onLocationSubmit(store.location); //Calls the callback function with the location as an argument.
 
+    geocoding(); //calling the function below.
   }));
+}
+
+
+//function that connects geocoding api to search for the coordinates for the city with try catch
+async function geocoding() { 
+  try {
+    const geocode = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${store.location}&count=10&language=en&format=json&countryCode=SE`);
+
+    if (!geocode.ok) {
+      let html = `<h1>Något gick fel :/</h1>`;  
+
+      document.querySelector(".searchLocation").innerHTML = html;
+    }
+    else {
+      let geocodeFile = await geocode.json();
+      console.log(geocodeFile);
+    }
+  }
+  catch (error) {
+    console.log(error);
+    let html = `<h1>Något gick fel.</h1>`;
+
+    document.querySelector(".searchLocation").innerHTML = html;
+  }
 }
