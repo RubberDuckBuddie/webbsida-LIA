@@ -44,7 +44,9 @@ and groups them together for a more professional look */
 }
 
  /* Styling for the input field of userPosition */
- .searchLocation input {
+ .searchLocation input 
+ .newLiaForm input,
+ .newLiaForm textarea{
   padding: 5px;
   /* margin-left: 10px; */
   font-size: 1rem;
@@ -81,7 +83,9 @@ and groups them together for a more professional look */
 /* ---------- Filtering -------- */
 
 .filterButton,
-.applyFilter {
+.applyFilter,
+.newLia,
+.newLiaForm button{
   background: #4a76c7;
   color: white;
   font-weight: bold;
@@ -121,7 +125,9 @@ and groups them together for a more professional look */
 .submit:hover,
 #maxDistance:hover,
 #tabInternship:hover,
-#tabPreviousLIA:hover {
+#tabPreviousLIA:hover,
+.newLia:hover,
+.newLiaForm button:hover {
   color: white;
   background: #365fa8;
   cursor: pointer;
@@ -156,7 +162,8 @@ main {
 /* ----------- body ----------- */
 
 /* Styling for the internship cards in body*/
-.card {
+.card,
+.newLiaForm {
 padding: 0 1rem;
 border: 3px solid rgb(106, 142, 196);
 border-radius: 10px;
@@ -179,6 +186,24 @@ to make it more readable on smaller screens */
 .emptyLiaMessage {
   text-align: center;
   margin-top: 1rem;
+}
+
+.newLia {
+  display: block;
+  margin: 1rem auto;
+}
+
+.newLiaForm {
+  max-width: 500px;
+  margin: 1rem auto;
+label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  }
+  button {
+    margin-bottom: 1rem;
+  }
 }
 
 /* ----------- Media Queries ----------- */

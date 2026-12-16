@@ -5,6 +5,7 @@ import { renderLocationForm } from "./userLocationFunction.js";
 import { renderHitCount } from "./hitCount.js"; // Get the function that shows the number of hits.
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
+import { renderInternshipForm } from "./addInternship.js";
 import "./tabs.js";
 
 // ---------------- imports ------------------
@@ -193,6 +194,20 @@ function showFilteredInternships() {
   document.querySelector(".cardInternship").innerHTML = createInternshipCard(filtered);
   renderHitCount(filtered.length);
 }
+
+const newLiaButton = document.querySelector(".newLia");
+const internshipForm = document.querySelector(".newInternship");
+
+newLiaButton.addEventListener("click", () => {
+
+  if (internshipForm.hidden) {
+    renderInternshipForm();
+    internshipForm.hidden = false;
+  } else {
+    internshipForm.hidden = true;
+  }
+
+});
 
 expiredInternships();
 renderLocationForm(logDistances);
