@@ -175,6 +175,12 @@ to make it more readable on smaller screens */
   gap: 0.2rem;
 }
 
+/* Displays a message when there are no previous LIA placements to show */
+.emptyLiaMessage {
+  text-align: center;
+  margin-top: 1rem;
+}
+
 /* ----------- Media Queries ----------- */
 
 /* changes layout based on screen-size */
