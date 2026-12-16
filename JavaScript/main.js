@@ -4,6 +4,8 @@ import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
+
+import { renderPreviousLIAForm } from "./previousLIAForm.js";
 import { updateTabHitCount } from "./tabs.js";
 
 // ---------------- imports ------------------
@@ -194,6 +196,8 @@ function showFilteredInternships() {
 
 expiredInternships();
 renderLocationForm(logDistances);
+// Show the form for previous LIA places.
+renderPreviousLIAForm();
 document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
 updateTabHitCount();
 
