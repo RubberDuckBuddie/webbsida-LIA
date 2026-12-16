@@ -18,8 +18,8 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
 
   document.querySelector(".searchLocation").addEventListener("submit", formReader(async (formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
 
-    document.querySelector(".locationMessage").textContent =
-      "Ingen stad med det namnet hittades";
+    document.querySelector(".locationMessage").textContent = "";
+    
 
     const location = formData.location.trim();  //declares the value location.
 
