@@ -2,11 +2,11 @@
 
 import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
-import { renderHitCount } from "./hitCount.js"; // Get the function that shows the number of hits.
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
-import "./tabs.js";
+
 import { renderPreviousLIAForm } from "./previousLIAForm.js";
+import { updateTabHitCount } from "./tabs.js";
 
 // ---------------- imports ------------------
 
@@ -111,8 +111,7 @@ applyFilterButton.addEventListener("click", () => {
   document.querySelector(".cardInternship").innerHTML =
     createInternshipCard(filteredInternships);
 
-  //  Updates the hit count to show how many internships match the selected filters.
-  renderHitCount(filteredInternships.length);
+  updateTabHitCount();
 
   // Saves the user's filtration choices to localStorage using store.js
   store.chosenTechnologies = selectedTechnologies;
@@ -192,7 +191,7 @@ function showFilteredInternships() {
   });
 
   document.querySelector(".cardInternship").innerHTML = createInternshipCard(filtered);
-  renderHitCount(filtered.length);
+  updateTabHitCount();
 }
 
 expiredInternships();
@@ -200,7 +199,7 @@ renderLocationForm(logDistances);
 // Show the form for previous LIA places.
 renderPreviousLIAForm();
 document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
-renderHitCount(internships.length); // Show how many internships are on the page right now.
+updateTabHitCount();
 
 // ---------------- Save internships to local storage ------------------
 
