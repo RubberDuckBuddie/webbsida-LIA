@@ -123,16 +123,30 @@ applyFilterButton.addEventListener("click", () => {
 
 function createInternshipCard(internship) {
 
-  return internship.map(({ title, company, city, applicationDeadline, technologies }) => `
+  return internship.map(({ title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
     <article class="card">
       <h3>${title}</h3>
       <p><b>${company}</b></p>
       <p>Stad: ${city}</p>
       <p>Tekniker: ${technologies.join(', ')}</p>
+      <p class="startDate">
+      <span class="label">Startdatum: </span>
+      <span class="date">${startDate}</span>
+      </p>
+      <p class="startDate">
+      <span class="label">Antal veckor: </span>
+      <span class="date">${weeks}</span>
+      </p>
       <p class="deadline">
         <span class="label">Sista ansökningsdag:</span>
         <span class="date">${applicationDeadline}</span>
       </p>
+      <p class="startDate">
+      <span class="label">Kontaktuppgifter: </span>
+      <span class="contactDetails">${contact.name}<br>
+      Email: <a href="mailto:${contact.email}">${contact.email}</a></span>
+      </p>
+      
     </article>
   `).join('');
 }
