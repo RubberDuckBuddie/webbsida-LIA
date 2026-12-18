@@ -4,6 +4,7 @@ import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
+import { fillDurationSelect } from "./durationFilter.js";
 
 import { renderPreviousLIAForm } from "./previousLIAForm.js";
 import { updateTabHitCount } from "./tabs.js";
@@ -113,16 +114,30 @@ applyFilterButton.addEventListener("click", () => {
 
 function createInternshipCard(internship) {
 
-  return internship.map(({ title, company, city, applicationDeadline, technologies }) => `
+  return internship.map(({ title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
     <article class="card">
       <h3>${title}</h3>
       <p><b>${company}</b></p>
       <p>Stad: ${city}</p>
       <p>Tekniker: ${technologies.join(', ')}</p>
+      <p class="startDate">
+      <span class="label">Startdatum: </span>
+      <span class="date">${startDate}</span>
+      </p>
+      <p class="startDate">
+      <span class="label">Antal veckor: </span>
+      <span class="date">${weeks}</span>
+      </p>
       <p class="deadline">
         <span class="label">Sista ansökningsdag:</span>
         <span class="date">${applicationDeadline}</span>
       </p>
+      <p class="startDate">
+      <span class="label">Kontaktuppgifter: </span>
+      <span class="contactDetails">${contact.name}<br>
+      Email: <a href="mailto:${contact.email}">${contact.email}</a></span>
+      </p>
+      
     </article>
   `).join('');
 }
@@ -142,12 +157,21 @@ function expiredInternships() {
 // ---------------- Log distances ------------------
 
 // Store the original list of internships for distance calculations
-const allInternships = internships; 
+//const allInternships = internships; Code clean up, not used anymore
 
 let homeLocation = null; // The users's home location, set when a city is found.
 
-function logDistances(cityName) {
-  const city = cityName.trim().toLowerCase();
+function logDistances() { //Bug fix, cityName isn't used anymore
+
+  homeLocation = store.coordinates || null; //Bug fix, changed homeLocaton = homeInternship.location to store.coordinates to get the coordinates saved in store.
+  console.log("lat:", homeLocation.lat);
+  console.log("lng:", homeLocation.lng);
+  console.log("hemortens koordinater:", homeLocation);
+  console.log("Annonsens koordinater:", internships[0].location);
+ 
+  showFilteredInternships(); // Draw the cards again with the filter 
+  //Previous code below
+ /* const city = cityName.trim().toLowerCase();
   const homeInternship = allInternships.find(internship =>
     internship.city.toLowerCase() === city
   );
@@ -160,18 +184,24 @@ function logDistances(cityName) {
   showFilteredInternships(); // Draw the cards again with the filter
 
   // Log distances for each internship
-  for (const internship of internships) {
+ */ for (const internship of internships) {
     // Calculate the distance between the home internship and the current internship
-    const distance = distanceInKm(homeInternship.location, internship.location);
-    
-    // temporarily log the distance to verify it's being calculated correctly
-    console.log(internship.city, Math.round(distance), "km");
+    const distance = distanceInKm(homeLocation, internship.location);  //Bug fix, changed first argument, homeInternship.location, to homeLocation
   }
 }
+
+
 // Show the internship if its remote, if no max distance is chosen, or if it is close enough
 function shouldShowInternship(internship, distance) {
+
+  console.log( //added console.log to see each information.
+    internship.city, "Avstånd:", distance, ('km'),
+    "Maxavstånd:", maxDistance,
+    "remote:", internship.remote
+  );
   return internship.remote || maxDistance === null || distance <= maxDistance;
 }
+
 // Show only the internships that pass the rule, and update the hit count.
 // Work together with filterByTechnologies
 function showFilteredInternships() {
@@ -207,6 +237,7 @@ expiredInternships();
 // renders the form for the users chosen city. 
 // The function logDistances runs when a city has been given
 renderLocationForm(logDistances);
+fillDurationSelect(internships);
 // Show the form for previous LIA places.
 renderPreviousLIAForm();
 showFilteredInternships();
