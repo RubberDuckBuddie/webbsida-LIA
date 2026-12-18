@@ -196,9 +196,6 @@ function logDistances() { //Bug fix, cityName isn't used anymore
  */ for (const internship of internships) {
     // Calculate the distance between the home internship and the current internship
     const distance = distanceInKm(homeLocation, internship.location);  //Bug fix, changed first argument, homeInternship.location, to homeLocation
-    
-    // temporarily log the distance to verify it's being calculated correctly
-    console.log(internship.city, Math.round(distance), "km");
   }
 }
 
@@ -207,7 +204,7 @@ function logDistances() { //Bug fix, cityName isn't used anymore
 function shouldShowInternship(internship, distance) {
 
   console.log( //added console.log to see each information.
-    internship.city, "Avstånd:", distance,
+    internship.city, "Avstånd:", distance, ('km'),
     "Maxavstånd:", maxDistance,
     "remote:", internship.remote
   );
