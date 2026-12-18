@@ -24,3 +24,14 @@ export function fillDurationSelect(internships) {
     durationSelect.appendChild(option);
   }
 }
+
+export function filterByDuration(internships, selectedWeeks) {
+  // "ALla längder" has en empty value
+  if (selectedWeeks === "") {
+    return internships;
+  }
+
+  const weeks = Number(selectedWeeks);
+
+  return internships.filter(internship => internship.weeks === weeks);
+}

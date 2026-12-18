@@ -4,7 +4,7 @@ import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
-import { fillDurationSelect } from "./durationFilter.js";
+import { fillDurationSelect, filterByDuration } from "./durationFilter.js";
 
 import { renderPreviousLIAForm } from "./previousLIAForm.js";
 import { updateTabHitCount } from "./tabs.js";
@@ -20,6 +20,7 @@ let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty 
 let maxDistance = store.maxDistance ?? null; // Default to null if not set in store
 
 const distanceSelect = document.querySelector("#maxDistance");
+const durationSelect = document.querySelector("#durationSelect");
 
 if (maxDistance !== null) {
   distanceSelect.value = maxDistance; // Set the select value to the stored maxDistance if it exists
@@ -90,7 +91,7 @@ filterButton.addEventListener("click", () => {
 
 });
 
-// Applies the selected filters when the "apply filter" button is clicked.
+// Applies the selected filters when the "Visa resultat" button is clicked.
 applyFilterButton.addEventListener("click", () => {
 
   const checkedBoxes =
@@ -98,26 +99,10 @@ applyFilterButton.addEventListener("click", () => {
       '.filterPanel input[type="checkbox"]:checked'
     );
 
-  const selectedTechnologies =
-    [...checkedBoxes].map(
-      checkbox => checkbox.value
-    );
+  chosenTechnologies = [...checkedBoxes].map(checkbox => checkbox.value);
 
-  const filteredInternships =
-    filterInternships(
-      internships,
-      selectedTechnologies
-    );
-
-  document.querySelector(".cardInternship").innerHTML =
-    createInternshipCard(filteredInternships);
-
-  updateTabHitCount();
-
-  // Saves the user's filtration choices to localStorage using store.js
-  store.chosenTechnologies = selectedTechnologies;
-  store.save(); // Save the store object to localStorage
-
+  saveSettings();
+  showFilteredInternships();
 });
 
 // ---------------- Create internship cards ------------------
@@ -214,7 +199,10 @@ function shouldShowInternship(internship, distance) {
 
 // Show only the internships that pass the rule, and update the hit count.
 function showFilteredInternships() {
-  const filtered = internships.filter(internship => {
+  const technologyMatches = filterInternships(internships, chosenTechnologies);
+  const durationMatches = filterByDuration(technologyMatches, durationSelect.value);
+
+  const filtered = durationMatches.filter(internship => {
     if (homeLocation === null) return true; // No city yet: show all
     const distance = distanceInKm(homeLocation, internship.location);
     return shouldShowInternship(internship, distance);
@@ -229,8 +217,27 @@ renderLocationForm(logDistances);
 fillDurationSelect(internships);
 // Show the form for previous LIA places.
 renderPreviousLIAForm();
-document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
-updateTabHitCount();
+
+durationSelect.value = String(store.selectedWeeks ?? "");
+
+// Fall back to "Alla längde" if the saved option is unavailable
+if (durationSelect.selectedIndex === -1) {
+  durationSelect.value = "";
+}
+
+durationSelect.addEventListener("change", () => {
+  saveSettings();
+  showFilteredInternships();
+});
+
+const technologyCheckboxes = document.querySelectorAll(
+  'filterPanel input[type="checkbox"]'
+)
+for (const checkbox of technologyCheckboxes) {
+  checkbox.checked = chosenTechnologies.includes(checkbox.value);
+}
+
+showFilteredInternships();
 
 // ---------------- Save internships to local storage ------------------
 
@@ -238,6 +245,7 @@ function saveSettings() { // Save user settings to localStorage using store.js
   store.userLocation = userLocation;
   store.chosenTechnologies = chosenTechnologies;
   store.maxDistance = maxDistance;
+  store.selectedWeeks = durationSelect.value;
 
   store.save(); // Save the store object to localStorage
 }
