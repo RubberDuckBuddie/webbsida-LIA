@@ -8,7 +8,33 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
 
   //Creates a form where the user can write their location and press search.
   let html = `<form class="searchLocation"><label>Vilken stad bor du i?
-  <input type="text" name="location" required></label>
+  <input type="text" name="location" required></label><br>
+  <label>Vilket län bor du i?
+    <select name="county" required>
+      <option value="">Välj län</option>
+        <option value="Blekinge County">Blekinge län</option>
+        <option value="Dalarna County">Dalarnas län</option>
+        <option value="Gotland County">Gotlands län</option>
+        <option value="Gävleborg County">Gävleborgs län</option>
+        <option value="Halland County">Hallands län</option>
+        <option value="Jämtland County">Jämtlands län</option>
+        <option value="Jönköping County">Jönköpings län</option>
+        <option value="Kalmar County">Kalmar län</option>
+        <option value="Kronoberg County">Kronobergs län</option>
+        <option value="Norrbotten County">Norrbottens län</option>
+        <option value="Skåne County">Skåne län</option>
+        <option value="Stockholm County">Stockholms län</option>
+        <option value="Södermanland County">Södermanlands län</option>
+        <option value="Uppsala County">Uppsala län</option>
+        <option value="Värmland County">Värmlands län</option>
+        <option value="Västerbotten County">Västerbottens län</option>
+        <option value="Västernorrland County">Västernorrlands län</option>
+        <option value="Västmanland County">Västmanlands län</option>
+        <option value="Västra Götaland County">Västra Götalands län</option>
+        <option value="Örebro County">Örebro län</option>
+        <option value="Östergötland County">Östergötlands län</option>
+    </select>
+  </label>
   <button type="submit" class="submit">Sök</button></form> 
   <p class="locationMessage"></p>`;
 
@@ -20,7 +46,7 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
 
     document.querySelector(".locationMessage").textContent = "";
     
-
+    console.log(formData)
     const location = formData.location.trim();  //declares the value location.
 
     //Makes sure there is a valid input, if not the error message is shown. 
@@ -31,6 +57,7 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
     }
 
     store.location = formData.location.trim().toLowerCase();  // gives the value from the input with the name "location" to store.
+    store.county = formData.county
     store.save();  //Saves the location object in store/localStorage.
 
     const cityFound = await geocoding(); //calling the function below, if a valid result/input was found
@@ -46,7 +73,7 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
 //function that connects geocoding api to search for the coordinates for the city with try catch
 async function geocoding() {
   try {
-    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${store.location}&count=10&language=en&format=json&countryCode=SE`);
+    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${store.location},${store.county}&count=10&language=en&format=json&countryCode=SE`);
 
     if (!response.ok) {
       let html = `<h1>Något gick fel :/</h1>`;
@@ -55,7 +82,7 @@ async function geocoding() {
     }
     else {
       let geocodeFile = await response.json();
-      console.log(geocodeFile);
+    
 
       // Checks that geocodeFile.results is not undefined.
       // Catches errors like made up city names (for example: Rasjdhjehf)
