@@ -13,7 +13,8 @@ export function fillDurationSelect(internships) {
     }
   }
 
-
+  // Sort the durations as numbers from shortest to longest.
+  durations.sort((first, second) => first - second);
 
   // Add an option for each duration, with a value and a visible label.
   for (const weeks of durations) {
