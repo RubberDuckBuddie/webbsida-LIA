@@ -5,20 +5,38 @@ export function renderPreviousLIAForm() {
 
   let html = `
     <form class="previousLIAForm">
+      <label>Annonsens rubrik:
+        <input type="text" name="title" required>
+        </label>
+
       <label>Företagets namn:
         <input type="text" name="company" required>
       </label>
 
+      <label>Ort:
+        <input type="text" name="city" required>
+      </label>
+
+      <label>På distans:
+        <select name="remote">
+          <option value="false">Nej</option>
+          <option value="true">Ja</option>
+        </select>
+
+      </label>
       <label>Tekniker som användes:
         <input type="text" name="technologies" required>
       </label>
 
+      <label>Sista ansökningsdag:
+        <input type="date" name="applicationDeadline" required>
+        </label>
       <label>Startdatum:
         <input type="date" name="startDate" required>
       </label>
 
-      <label>Slutdatum:
-        <input type="date" name="endDate" required>
+      <label>Antal veckor:
+        <input type="number" name="weeks" min="1">
       </label>
 
       <button type="submit">Spara</button>
@@ -28,19 +46,10 @@ export function renderPreviousLIAForm() {
   // Show the form on the page.
   document.querySelector(".previousLIAFormContainer").innerHTML = html;
 
-  // Find the date fields.
-  const startDate = document.querySelector('input[name="startDate"]');
-  const endDate = document.querySelector('input[name="endDate"]');
-  
-  // Set the earliest allowed end date.
-  startDate.addEventListener("change", () => {
-    endDate.min = startDate.value;
-  });
-
   // Read the form when the user clicks Save.
   document.querySelector(".previousLIAForm").addEventListener("submit", formReader((formData) => {
     
-    // COnvert technologies from a string to an array.
+    // Convert technologies from a string to an array.
     formData.technologies = formData.technologies.split(",");
 
     // Remove extra spaces from each technology.
@@ -51,6 +60,16 @@ export function renderPreviousLIAForm() {
     // Remove empty technologies.
     formData.technologies = formData.technologies.filter(technology => technology !== "");
     
+    // Convert remote from a string to a boolean.
+    formData.remote = formData.remote === "true";
+
+    // Convert weeks from a string to a number.
+    if (formData.weeks !== "") {
+      formData.weeks = Number(formData.weeks);
+    } else {
+      formData.weeks = null;
+    }
+
     // Show the data in the console.
     console.log(formData);
   }));
