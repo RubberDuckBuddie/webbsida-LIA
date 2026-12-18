@@ -19,6 +19,7 @@ let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty 
 let maxDistance = store.maxDistance ?? null; // Default to null if not set in store
 
 const distanceSelect = document.querySelector("#maxDistance");
+const durationSelect = document.querySelector("#durationSelect");
 
 if (maxDistance !== null) {
   distanceSelect.value = maxDistance; // Set the select value to the stored maxDistance if it exists
@@ -128,8 +129,9 @@ clearFilterButton.addEventListener("click", () => {
     checkbox.checked = false;
   });
 
-  // resets the distance-menu
+  // resets the distance-menu and the internship length menu
   distanceSelect.value = "";
+  durationSelect.value = "";
 
   // Saves the changed
   saveSettings();
