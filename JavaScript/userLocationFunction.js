@@ -1,6 +1,5 @@
 
 import store from "./store.js";
-import { distanceInKm } from "./distanceCalculator.js";
 import { formReader } from "./formReader.js";
 
 
@@ -66,8 +65,12 @@ async function geocoding() {
       }
 
       store.coordinates = {
-        latitude: geocodeFile.results[0].latitude,  //goes to the api, their array is called results, it collects the information from the first element and looks for latitude.
-        longitude: geocodeFile.results[0].longitude
+        //latitude: geocodeFile.results[0].latitude,  //goes to the api, their array is called results, it collects the information from the first element and looks for latitude.
+        //longitude: geocodeFile.results[0].longitude
+
+        lat: geocodeFile.results[0].latitude, //Bug fix, changed the coordinate property names from latitude and longitude to lat and lng to ensure compatibility with the distance calculator.
+        lng: geocodeFile.results[0].longitude
+
       };
       store.save(); //saves the above coordinates in store.js
 
