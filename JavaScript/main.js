@@ -14,7 +14,6 @@ import store from './store.js';
 
 // ------------------- declarations -------------------
 
-let userLocation = store.location || 'None'; // Default location if not set in store
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
 let maxDistance = store.maxDistance ?? null; // Default to null if not set in store
 
@@ -216,7 +215,6 @@ showFilteredInternships();
 // ---------------- Save internships to local storage ------------------
 
 function saveSettings() { // Save user settings to localStorage using store.js
-  store.userLocation = userLocation;
   store.chosenTechnologies = chosenTechnologies;
   store.maxDistance = maxDistance;
 
