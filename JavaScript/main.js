@@ -77,8 +77,12 @@ const allTechnologies = collectTechnologies(internships);
 
 filterPanel.innerHTML =
   filteringByTechnologies(allTechnologies);
+
 const applyFilterButton =
   document.querySelector(".applyFilter");
+
+const clearFilterButton =
+  document.querySelector(".clearFilter");
 
 
 // Opens and closes the filter panel when the filter button is clicked.
@@ -109,6 +113,30 @@ applyFilterButton.addEventListener("click", () => {
   showFilteredInternships();
 
 });
+
+// Clears the filters
+clearFilterButton.addEventListener("click", () => {
+
+  // Resets the values of chosenTechnologies
+  chosenTechnologies = [];
+  maxDistance = null;
+
+  // Unticks all checkboxes
+  document.querySelectorAll(
+    '.filterPanel input[type="checkbox"]'
+  ).forEach(checkbox => {
+    checkbox.checked = false;
+  });
+
+  // resets the distance-menu
+  distanceSelect.value = "";
+
+  // Saves the changed
+  saveSettings();
+
+  // Updates the internships shown
+  showFilteredInternships();
+})
 
 // ---------------- Create internship cards ------------------
 
