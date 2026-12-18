@@ -92,30 +92,21 @@ filterButton.addEventListener("click", () => {
 // Applies the selected filters when the "apply filter" button is clicked.
 applyFilterButton.addEventListener("click", () => {
 
-  const checkedBoxes =
-    document.querySelectorAll(
-      '.filterPanel input[type="checkbox"]:checked'
-    );
+  // Find out which checkboxes have been checked, returns a NodeList. 
+  const checkedBoxes = document.querySelectorAll(
+    '.filterPanel input[type="checkbox"]:checked'
+  );
 
-  const selectedTechnologies =
-    [...checkedBoxes].map(
-      checkbox => checkbox.value
-    );
+  // This converts the NodeList into an array, 
+  // containing the values of the chosen checkboxes. 
+  chosenTechnologies = [...checkedBoxes].map(
+    checkbox => checkbox.value
+  );
 
-  const filteredInternships =
-    filterInternships(
-      internships,
-      selectedTechnologies
-    );
+  saveSettings();
 
-  document.querySelector(".cardInternship").innerHTML =
-    createInternshipCard(filteredInternships);
-
-  updateTabHitCount();
-
-  // Saves the user's filtration choices to localStorage using store.js
-  store.chosenTechnologies = selectedTechnologies;
-  store.save(); // Save the store object to localStorage
+  // This renders both filtering functions 
+  showFilteredInternships();
 
 });
 
@@ -183,23 +174,44 @@ function shouldShowInternship(internship, distance) {
   return internship.remote || maxDistance === null || distance <= maxDistance;
 }
 // Show only the internships that pass the rule, and update the hit count.
+// Work together with filterByTechnologies
 function showFilteredInternships() {
-  const filtered = internships.filter(internship => {
-    if (homeLocation === null) return true; // No city yet: show all
-    const distance = distanceInKm(homeLocation, internship.location);
+
+  // Filter by chosen technologies
+  const technologyFiltered = filterInternships(
+    internships,
+    chosenTechnologies
+  );
+
+  // Filter by distance using the technologyFiltered array instead of all internships
+  const filtered = technologyFiltered.filter(internship => {
+
+    if (homeLocation === null) return true;
+
+    const distance = distanceInKm(
+      homeLocation,
+      internship.location
+    );
+
     return shouldShowInternship(internship, distance);
   });
 
-  document.querySelector(".cardInternship").innerHTML = createInternshipCard(filtered);
+  // Show results from both filters
+  document.querySelector(".cardInternship").innerHTML =
+    createInternshipCard(filtered);
+
   updateTabHitCount();
 }
 
+// removes internships with an expired dates
 expiredInternships();
+// renders the form for the users chosen city. 
+// The function logDistances runs when a city has been given
 renderLocationForm(logDistances);
 // Show the form for previous LIA places.
 renderPreviousLIAForm();
-document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
-updateTabHitCount();
+showFilteredInternships();
+// updateTabHitCount();
 
 // ---------------- Save internships to local storage ------------------
 
