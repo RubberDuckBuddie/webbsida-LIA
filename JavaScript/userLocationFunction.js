@@ -41,6 +41,8 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
 
   document.querySelector('input[name="location"]').value = store.location || ""; //Sets the value of the input field to the stored location if it exists, otherwise sets it to an empty string.
 
+  document.querySelector('select[name="county"]').value = store.county || "";
+
   document.querySelector(".searchLocation").addEventListener("submit", formReader(async (formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
 
     document.querySelector(".locationMessage").textContent = "";
@@ -91,14 +93,23 @@ async function geocoding() {
         return false; //No city was found, don't save it to store
       }
 
+  
+
+      let matchCityAndCounty = compareCityAndCounty(geocodeFile.results);
+
+      if (!matchCityAndCounty) {
+        showMessage("Ingen stad med det namnet i det länet hittades");
+        return false
+      }
+
       store.coordinates = {
         //latitude: geocodeFile.results[0].latitude,  //goes to the api, their array is called results, it collects the information from the first element and looks for latitude.
         //longitude: geocodeFile.results[0].longitude
 
         lat: geocodeFile.results[0].latitude, //Bug fix, changed the coordinate property names from latitude and longitude to lat and lng to ensure compatibility with the distance calculator.
         lng: geocodeFile.results[0].longitude
-
       };
+
       store.save(); //saves the above coordinates in store.js
 
       return true; //A city was found, save it to the store     
@@ -125,4 +136,15 @@ function showMessage(message) {
   setTimeout(() => {
     messageElement.textContent = "";
   }, 3000);
+}
+
+function compareCityAndCounty(results) {
+
+  for (let result of results) {
+
+    if (store.location === result.name.toLowerCase() && store.county === result.admin1) {
+      return result;
+    }
+  }
+  return false;
 }
