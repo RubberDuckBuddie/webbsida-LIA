@@ -50,6 +50,7 @@ export function renderPreviousLIACards() {
       details.push({
         label: "E-postadress",
         value: lia.contact.email,
+        href: "mailto:" + encodeURIComponent(lia.contact.email).replace("%40", "@"),
         className: lia.contact.name ? "" : "liaContactStart"
       });
     }
@@ -66,7 +67,15 @@ export function renderPreviousLIACards() {
       }
       const label = document.createElement("strong");
       label.textContent = detail.label + ":";
-      paragraph.append(label, " " + detail.value);
+      // Show the email address as a link.
+      if (detail.href) {
+        const link = document.createElement("a");
+        link.href = detail.href;
+        link.textContent = detail.value;
+        paragraph.append(label, " ", link);
+      } else {
+        paragraph.append(label, " ", detail.value);
+      }
       card.append(paragraph);
     }
 

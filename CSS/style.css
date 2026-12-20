@@ -280,6 +280,17 @@ to make it more readable on smaller screens */
 #previousLIACards .liaDescription strong {
   display: block;
 }
+/* Style the email link. */
+#previousLIACards .card a {
+  color: #365fa8;
+  text-decoration: underline;
+}
+
+/* Show keyboard focus on links. */
+#previousLIACards .card a:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 3px;
+}
 
 /* ----------- Media Queries ----------- */
 
