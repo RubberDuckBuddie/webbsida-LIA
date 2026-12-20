@@ -1,10 +1,13 @@
 import { formReader } from "./formReader.js";
 import store from "./store.js";
+import { renderPreviousLIACards } from "./previousLIACards.js";
+
 
 // Create the form for previous LIA places.
 export function renderPreviousLIAForm() {
-// Use saved LIA periods or start with an empty list.
+  // Use saved LIA periods or start with an empty list.
   store.previousLIA = store.previousLIA || [];
+  renderPreviousLIACards();
   // Create the form for completed LIA periods.
   // Input patterns require at least one letter or number.
   // Double backslashes are needed because the HTML is inside a JavaScript template literal.
@@ -85,7 +88,7 @@ export function renderPreviousLIAForm() {
   // Open and close the form when the button is clicked.
   const toggleButton =
     document.querySelector("#togglePreviousLIAForm");
-  
+
   toggleButton.addEventListener("click", () => {
     formContainer.hidden = !formContainer.hidden;
 
@@ -156,6 +159,7 @@ export function renderPreviousLIAForm() {
       // Add the LIA period to the list and save it.
       store.previousLIA.push(formData);
       store.save();
+      renderPreviousLIACards();
     }),
   );
 }

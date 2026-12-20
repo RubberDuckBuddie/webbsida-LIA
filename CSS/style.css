@@ -215,7 +215,7 @@ to make it more readable on smaller screens */
 }
 
 /* Style both previous LIA buttons */
-.previousLIAForm button, 
+.previousLIAForm button,
 #togglePreviousLIAForm {
   background-color: #365fa8;
   color: white;
@@ -233,6 +233,52 @@ to make it more readable on smaller screens */
 #togglePreviousLIAForm:focus-visible {
   outline: 3px solid black;
   outline-offset: 3px;
+}
+
+/* Layout for previous LIA cards. */
+#previousLIACards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 900px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+/* Make previous LIA cards easier to read. */
+#previousLIACards .card {
+  text-align: left;
+  overflow-wrap: anywhere;
+  border: 1px solid #365fa8;
+  border-left-width: 4px;
+  padding-bottom: 12px;
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Reduce the spacing between card details. */
+#previousLIACards .card p {
+  margin: 6px 0;
+}
+
+/* Keep the title and company name together. */
+#previousLIACards .card h3 {
+  margin: 16px 0 0;
+}
+
+#previousLIACards .card .liaCompany {
+  margin: 4px 0 12px;
+}
+/* Separate description and contact details. */
+#previousLIACards .card .liaDescription,
+#previousLIACards .card .liaContactStart {
+  border-top: 1px solid #d0d0d0;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+#previousLIACards .liaDescription strong {
+  display: block;
 }
 
 /* ----------- Media Queries ----------- */
@@ -274,6 +320,11 @@ to make it more readable on smaller screens */
   .cardInternship {
     max-width: 900px;
     margin: 0 auto;
+  }
+
+  /* Show two cards on larger screens. */
+  #previousLIACards {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .filterPanel {

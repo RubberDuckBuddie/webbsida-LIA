@@ -60,7 +60,9 @@
 
   <!-- Tab 2: hidden from start. -->
   <section id="previousLIASection" class="emptyLiaMessage" hidden>
-    <p>Det finns inga tidigare LIA-platser att visa.</p>
+    <p id="emptyPreviousLIAMessage">
+      Det finns inga tidigare LIA-platser att visa.
+    </p>
 
     <button type="button" id="togglePreviousLIAForm" aria-expanded="false" aria-controls="previousLIAFormContainer">Lägg
       till tidigare LIA</button>
@@ -68,6 +70,8 @@
     <!-- Keep the form hidden until the button is clicked. -->
     <div class="previousLIAFormContainer" id="previousLIAFormContainer" hidden></div>
 
+    <!-- Show saved LIA periods as cards. -->
+    <div id="previousLIACards"></div>
   </section>
 
   <script type="module" src="./JavaScript/main.js"></script>
