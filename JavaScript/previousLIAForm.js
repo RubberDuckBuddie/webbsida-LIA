@@ -1,7 +1,10 @@
 import { formReader } from "./formReader.js";
+import store from "./store.js";
 
 // Create the form for previous LIA places.
 export function renderPreviousLIAForm() {
+// Use saved LIA periods or start with an empty list.
+  store.previousLIA = store.previousLIA || [];
   // Create the form for completed LIA periods.
   // Input patterns require at least one letter or number.
   // Double backslashes are needed because the HTML is inside a JavaScript template literal.
@@ -150,8 +153,9 @@ export function renderPreviousLIAForm() {
       delete formData.contactName;
       delete formData.contactEmail;
 
-      // Log form data for testing. Storage is not implemented yet.
-      console.log(formData);
+      // Add the LIA period to the list and save it.
+      store.previousLIA.push(formData);
+      store.save();
     }),
   );
 }

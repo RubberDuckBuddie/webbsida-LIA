@@ -214,10 +214,12 @@ to make it more readable on smaller screens */
   box-sizing: border-box;
 }
 
-/* Style the save button */
-.previousLIAForm button {
+/* Style both previous LIA buttons */
+.previousLIAForm button, 
+#togglePreviousLIAForm {
   background-color: #365fa8;
   color: white;
+  padding: 10px 16px;
   min-height: 44px;
   font-size: 1rem;
   font-weight: bold;
@@ -227,7 +229,8 @@ to make it more readable on smaller screens */
 }
 
 /* Make keyboard focus easier to see */
-.previousLIAForm button:focus-visible {
+.previousLIAForm button:focus-visible,
+#togglePreviousLIAForm:focus-visible {
   outline: 3px solid black;
   outline-offset: 3px;
 }
