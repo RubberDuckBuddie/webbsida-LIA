@@ -200,6 +200,8 @@ to make it more readable on smaller screens */
   flex-direction: column;
   gap: 6px;
 }
+
+/* Use the same styling for all the form fields */
 .previousLIAForm input,
 .previousLIAForm select,
 .previousLIAForm textarea {
@@ -210,6 +212,24 @@ to make it more readable on smaller screens */
   border: 1px solid #68778b;
   border-radius: 6px;
   box-sizing: border-box;
+}
+
+/* Style the save button */
+.previousLIAForm button {
+  background-color: #365fa8;
+  color: white;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Make keyboard focus easier to see */
+.previousLIAForm button:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 3px;
 }
 
 /* ----------- Media Queries ----------- */

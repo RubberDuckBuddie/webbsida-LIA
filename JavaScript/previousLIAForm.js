@@ -74,8 +74,28 @@ export function renderPreviousLIAForm() {
     </form>
   `;
 
-  // Show the form on the page.
-  document.querySelector(".previousLIAFormContainer").innerHTML = html;
+  // Add the form to its container.
+  const formContainer =
+    document.querySelector(".previousLIAFormContainer");
+  formContainer.innerHTML = html;
+
+  // Open and close the form when the button is clicked.
+  const toggleButton =
+    document.querySelector("#togglePreviousLIAForm");
+  
+  toggleButton.addEventListener("click", () => {
+    formContainer.hidden = !formContainer.hidden;
+
+    // Tell screen readers if the form is open or closed.
+    toggleButton.setAttribute("aria-expanded", !formContainer.hidden);
+
+    // Change the button text when the form opens or closes.
+    if (formContainer.hidden) {
+      toggleButton.textContent = "Lägg till tidigare LIA";
+    } else {
+      toggleButton.textContent = "Stäng formuläret";
+    }
+  });
 
   // Find the form and its date fields.
   const form = document.querySelector(".previousLIAForm");
