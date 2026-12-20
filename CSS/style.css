@@ -181,6 +181,37 @@ to make it more readable on smaller screens */
   margin-top: 1rem;
 }
 
+/* Layout for the previous LIA form */
+.previousLIAForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 90%;
+  max-width: 600px;
+  margin: 16px auto;
+  padding: 16px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Place labels above their input fields */
+.previousLIAForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.previousLIAForm input,
+.previousLIAForm select,
+.previousLIAForm textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #68778b;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
 /* ----------- Media Queries ----------- */
 
 /* changes layout based on screen-size */
