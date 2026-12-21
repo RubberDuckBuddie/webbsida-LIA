@@ -201,15 +201,18 @@ to make it more readable on smaller screens */
   margin-top: 1rem;
 }
 
-.emptyBookmarkMessage{
+.emptyBookmarkMessage,
+#savedListingMessage {
   text-align: center;
   margin-top: 1rem;
+  
 }
 /* ----------- Media Queries ----------- */
 
 /* changes layout based on screen-size */
 @media (min-width: 768px) {
-  .cardInternship {
+  .cardInternship,
+  #savedListingMessage {
     max-width: 700px;
     margin: 0 auto;
   }
@@ -241,7 +244,8 @@ to make it more readable on smaller screens */
 }
 
 @media (min-width: 1024px) {
-  .cardInternship {
+  .cardInternship,
+  #savedListingCards {
     max-width: 900px;
     margin: 0 auto;
   }
