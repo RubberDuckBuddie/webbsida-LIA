@@ -180,6 +180,117 @@ to make it more readable on smaller screens */
   margin-top: 1rem;
 }
 
+/* Layout for the previous LIA form */
+.previousLIAForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 90%;
+  max-width: 600px;
+  margin: 16px auto;
+  padding: 16px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Place labels above their input fields */
+.previousLIAForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Use the same styling for all the form fields */
+.previousLIAForm input,
+.previousLIAForm select,
+.previousLIAForm textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #68778b;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* Style both previous LIA buttons */
+.previousLIAForm button,
+#togglePreviousLIAForm {
+  background-color: #365fa8;
+  color: white;
+  padding: 10px 16px;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Make keyboard focus easier to see */
+.previousLIAForm button:focus-visible,
+#togglePreviousLIAForm:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 3px;
+}
+
+/* Layout for previous LIA cards. */
+#previousLIACards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 900px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+/* Make previous LIA cards easier to read. */
+#previousLIACards .card {
+  text-align: left;
+  overflow-wrap: anywhere;
+  border: 1px solid #365fa8;
+  border-left-width: 4px;
+  padding-bottom: 12px;
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Reduce the spacing between card details. */
+#previousLIACards .card p {
+  margin: 6px 0;
+}
+
+/* Keep the title and company name together. */
+#previousLIACards .card h3 {
+  margin: 16px 0 0;
+}
+
+#previousLIACards .card .liaCompany {
+  margin: 4px 0 12px;
+}
+/* Separate description and contact details. */
+#previousLIACards .card .liaDescription,
+#previousLIACards .card .liaContactStart {
+  border-top: 1px solid #d0d0d0;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+#previousLIACards .liaDescription strong {
+  display: block;
+}
+/* Style the email link. */
+#previousLIACards .card a {
+  color: #365fa8;
+  text-decoration: underline;
+}
+
+/* Show keyboard focus on links. */
+#previousLIACards .card a:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 3px;
+}
+
 /* ----------- Media Queries ----------- */
 
 /* changes layout based on screen-size */
@@ -219,6 +330,11 @@ to make it more readable on smaller screens */
   .cardInternship {
     max-width: 900px;
     margin: 0 auto;
+  }
+
+  /* Show two cards on larger screens. */
+  #previousLIACards {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .filterPanel {

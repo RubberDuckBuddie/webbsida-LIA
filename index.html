@@ -50,9 +50,9 @@
     </section>
   </header>
 
-<main class="results">
-      <!-- The number of hits is shown here. -->
-      <p class="hitCount"></p>
+  <main class="results">
+    <!-- The number of hits is shown here. -->
+    <p class="hitCount"></p>
 
       <!-- Tab buttons. -->
       <nav class="resultsHeader">
@@ -68,14 +68,21 @@
       <section id="internshipSection" class="cardInternship">
       </section>
 
-      <!-- Tab 2: hidden from start. -->
-      <section id="previousLIASection" class="emptyLiaMessage" hidden>
-        <p>Det finns inga tidigare LIA-platser att visa.</p>
+  <!-- Tab 2: hidden from start. -->
+  <section id="previousLIASection" class="emptyLiaMessage" hidden>
+    <p id="emptyPreviousLIAMessage">
+      Det finns inga tidigare LIA-platser att visa.
+    </p>
 
-        <!-- Place for the previous LIA form. -->
-        <div class="previousLIAFormContainer"></div>
+    <button type="button" id="togglePreviousLIAForm" aria-expanded="false" aria-controls="previousLIAFormContainer">Lägg
+      till tidigare LIA</button>
 
-      </section>
+    <!-- Keep the form hidden until the button is clicked. -->
+    <div class="previousLIAFormContainer" id="previousLIAFormContainer" hidden></div>
+
+    <!-- Show saved LIA periods as cards. -->
+    <div id="previousLIACards"></div>
+  </section>
 
   <script type="module" src="./JavaScript/main.js"></script>
 </body>

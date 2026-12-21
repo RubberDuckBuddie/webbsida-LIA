@@ -1,7 +1,13 @@
 import { formReader } from "./formReader.js";
+import store from "./store.js";
+import { renderPreviousLIACards } from "./previousLIACards.js";
+
 
 // Create the form for previous LIA places.
 export function renderPreviousLIAForm() {
+  // Use saved LIA periods or start with an empty list.
+  store.previousLIA = store.previousLIA || [];
+  renderPreviousLIACards();
   // Create the form for completed LIA periods.
   // Input patterns require at least one letter or number.
   // Double backslashes are needed because the HTML is inside a JavaScript template literal.
@@ -74,8 +80,28 @@ export function renderPreviousLIAForm() {
     </form>
   `;
 
-  // Show the form on the page.
-  document.querySelector(".previousLIAFormContainer").innerHTML = html;
+  // Add the form to its container.
+  const formContainer =
+    document.querySelector(".previousLIAFormContainer");
+  formContainer.innerHTML = html;
+
+  // Open and close the form when the button is clicked.
+  const toggleButton =
+    document.querySelector("#togglePreviousLIAForm");
+
+  toggleButton.addEventListener("click", () => {
+    formContainer.hidden = !formContainer.hidden;
+
+    // Tell screen readers if the form is open or closed.
+    toggleButton.setAttribute("aria-expanded", !formContainer.hidden);
+
+    // Change the button text when the form opens or closes.
+    if (formContainer.hidden) {
+      toggleButton.textContent = "Lägg till tidigare LIA";
+    } else {
+      toggleButton.textContent = "Stäng formuläret";
+    }
+  });
 
   // Find the form and its date fields.
   const form = document.querySelector(".previousLIAForm");
@@ -130,8 +156,10 @@ export function renderPreviousLIAForm() {
       delete formData.contactName;
       delete formData.contactEmail;
 
-      // Log form data for testing. Storage is not implemented yet.
-      console.log(formData);
+      // Add the LIA period to the list and save it.
+      store.previousLIA.push(formData);
+      store.save();
+      renderPreviousLIACards();
     }),
   );
 }
