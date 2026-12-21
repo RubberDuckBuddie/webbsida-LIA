@@ -84,6 +84,24 @@ const applyFilterButton =
 const clearFilterButton =
   document.querySelector(".clearFilter");
 
+function applyAllFilters() {
+
+  // Find out which checkboxes have been checked, returns a NodeList. 
+  const checkedBoxes = document.querySelectorAll(
+    '.filterPanel input[type="checkbox"]:checked'
+  );
+
+  // Change NodeList to a new array with technologie names
+  chosenTechnologies = [...checkedBoxes].map(
+    checkbox => checkbox.value
+  );
+
+  // Save the users chosen filtering options
+  saveSettings;
+
+  // Filter and render internships
+  showFilteredInternships();
+}
 
 // Opens and closes the filter panel when the filter button is clicked.
 filterButton.addEventListener("click", () => {
@@ -93,26 +111,12 @@ filterButton.addEventListener("click", () => {
 
 });
 
-// Applies the selected filters when the "Visa resultat" button is clicked.
-applyFilterButton.addEventListener("click", () => {
-
-  // Find out which checkboxes have been checked, returns a NodeList. 
-  const checkedBoxes = document.querySelectorAll(
-    '.filterPanel input[type="checkbox"]:checked'
-  );
-
-  // This converts the NodeList into an array, 
-  // containing the values of the chosen checkboxes. 
-  chosenTechnologies = [...checkedBoxes].map(
-    checkbox => checkbox.value
-  );
-
-  saveSettings();
-
-  // This renders both filtering functions 
-  showFilteredInternships();
-
-});
+// Applies the selected filters when the "Visa resultat" button is clicked, 
+// now using the applyAllFilters function
+applyFilterButton.addEventListener(
+  "click",
+  applyAllFilters
+);
 
 // Clears the filters
 clearFilterButton.addEventListener("click", () => {
@@ -198,7 +202,7 @@ function logDistances() { //Bug fix, cityName isn't used anymore
   // console.log("hemortens koordinater:", homeLocation);
   // console.log("Annonsens koordinater:", internships[0].location);
  
-  showFilteredInternships(); // Draw the cards again with the filter 
+  applyAllFilters(); // Draw the cards again with the filter 
   //Previous code below
  /* const city = cityName.trim().toLowerCase();
   const homeInternship = allInternships.find(internship =>
