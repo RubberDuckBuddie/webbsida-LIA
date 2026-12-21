@@ -340,7 +340,7 @@ to make it more readable on smaller screens */
 /* changes layout based on screen-size */
 @media (min-width: 768px) {
   .cardInternship,
-  #savedListingMessage {
+  #savedListingsCards {
     max-width: 700px;
     margin: 0 auto;
   }
@@ -373,7 +373,7 @@ to make it more readable on smaller screens */
 
 @media (min-width: 1024px) {
   .cardInternship,
-  #savedListingCards {
+  #savedListingsCards {
     max-width: 900px;
     margin: 0 auto;
   }
