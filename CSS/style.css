@@ -121,7 +121,8 @@ and groups them together for a more professional look */
 .submit:hover,
 #maxDistance:hover,
 #tabInternship:hover,
-#tabPreviousLIA:hover {
+#tabPreviousLIA:hover,
+#tabSavedListings:hover {
   color: white;
   background: #365fa8;
   cursor: pointer;
@@ -148,7 +149,8 @@ main {
 }
 
 #tabInternship,
-#tabPreviousLIA {
+#tabPreviousLIA,
+#tabSavedListings{
   padding: 5px;
   font-size: 1rem;
 }

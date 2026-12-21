@@ -5,6 +5,8 @@ const tabInternship = document.querySelector("#tabInternship");
 const tabPreviousLIA = document.querySelector("#tabPreviousLIA");
 const internshipSection = document.querySelector("#internshipSection");
 const previousLIASection = document.querySelector("#previousLIASection");
+const savedListingsSection = document.querySelector("#tabSavedListings");
+
 
 // Update the hit count to show how many cards are in the open tab
 export function updateTabHitCount() {
