@@ -150,9 +150,15 @@ main {
 
 #tabInternship,
 #tabPreviousLIA,
-#tabSavedListings{
+#tabSavedListings {
   padding: 5px;
   font-size: 1rem;
+}
+
+/* Make keyboard focus easier to see. */
+.resultsHeader button:focus-visible {
+  outline: 2px solid black;
+  outline-offset: 3px;
 }
 
 /* ----------- body ----------- */
@@ -181,6 +187,20 @@ to make it more readable on smaller screens */
 .emptyLiaMessage {
   text-align: center;
   margin-top: 1rem;
+}
+
+/* Keep the tab buttons aligned on smaller screens. */
+@media (max-width: 767px) {
+  .resultsHeader {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+
+  .resultsHeader button {
+    min-height: 44px;
+  }
 }
 
 /* ----------- Media Queries ----------- */
