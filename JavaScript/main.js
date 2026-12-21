@@ -97,7 +97,7 @@ function applyAllFilters() {
   );
 
   // Save the users chosen filtering options
-  saveSettings;
+  saveSettings();
 
   // Filter and render internships
   showFilteredInternships();
@@ -146,9 +146,15 @@ clearFilterButton.addEventListener("click", () => {
 // ---------------- Create internship cards ------------------
 
 function createInternshipCard(internship) {
+  const favoriteIds = store.favoriteIds || [];
 
-  return internship.map(({ title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
+  return internship.map(({ id, title, company, city, applicationDeadline, technologies, startDate, weeks, contact }) => `
     <article class="card">
+      <button type="button" class="bookmarkButton" data-id="${id}"
+        aria-label="Favoritmarkera annons" aria-pressed="${favoriteIds.includes(id)}">
+        ${favoriteIds.includes(id) ? "★" : "☆"}
+      </button>
+      
       <h3>${title}</h3>
       <p><b>${company}</b></p>
       <p>Stad: ${city}</p>
@@ -169,10 +175,24 @@ function createInternshipCard(internship) {
       <span class="label">Kontaktuppgifter: </span>
       <span class="contactDetails">${contact.name}<br>
       Email: <a href="mailto:${contact.email}">${contact.email}</a></span>
-      </p>
+      </p>   
       
     </article>
   `).join('');
+}
+
+function renderSavedListings() {
+  const favoriteIds = store.favoriteIds || [];
+
+  const savedInternships = internships.filter(internship => {
+    return favoriteIds.includes(internship.id);
+  });
+
+  const message = document.querySelector("#emptySavedListingsMessage");
+  const cards = document.querySelector("#savedListingsCards");
+
+  message.hidden = savedInternships.length > 0;
+  cards.innerHTML = createInternshipCard(savedInternships);
 }
 
 function expiredInternships() {
@@ -192,7 +212,7 @@ function expiredInternships() {
 // Store the original list of internships for distance calculations
 //const allInternships = internships; Code clean up, not used anymore
 
-let homeLocation = null; // The users's home location, set when a city is found.
+let homeLocation = store.coordinates || null; // The users's home location, set when a city is found.
 
 function logDistances() { //Bug fix, cityName isn't used anymore
 
@@ -277,6 +297,7 @@ console.log("Efter avståndsfilter:", filtered.length);
 
 // removes internships with an expired dates
 expiredInternships();
+renderSavedListings();
 // renders the form for the users chosen city. 
 // The function logDistances runs when a city has been given
 renderLocationForm(logDistances);
@@ -302,6 +323,34 @@ const technologyCheckboxes = document.querySelectorAll(
 for (const checkbox of technologyCheckboxes) {
   checkbox.checked = chosenTechnologies.includes(checkbox.value);
 }
+
+// Bookmark button
+document.addEventListener("click", event => {
+  const button = event.target.closest(".bookmarkButton");
+
+  if (!button) {
+    return;
+  }
+
+  const id = Number(button.dataset.id);
+  const section = button.closest("section");
+  let favoriteIds = store.favoriteIds || [];
+
+  if (favoriteIds.includes(id)) {
+    favoriteIds = favoriteIds.filter(favoriteId => favoriteId !== id);
+  } else {
+    favoriteIds.push(id);
+  }
+
+  store.favoriteIds = favoriteIds;
+  store.save();
+  renderSavedListings();
+  showFilteredInternships();
+
+  const updateButton = section.querySelector(`.bookmarkButton[data-id="${id}"]`);
+  const buttonToFocus = updateButton || document.querySelector("#tabSavedListings");
+  buttonToFocus.focus();
+});
 
 showFilteredInternships();
 
