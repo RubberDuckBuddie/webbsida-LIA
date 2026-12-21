@@ -24,7 +24,7 @@ export function updateTabHitCount() {
   renderHitCount(cards.length);
 }
 
-// Click "Annonser": show internship, hide previous
+// Click "Annonser": show internship, hide other tabs
 tabInternship.addEventListener("click", () => {
   internshipSection.hidden = false;
   previousLIASection.hidden = true;
@@ -32,7 +32,7 @@ tabInternship.addEventListener("click", () => {
   updateTabHitCount();
 });
 
-// Click "Tidigare LIA": show previous, hide internship
+// Click "Tidigare LIA": show previous, hide other tabs
 tabPreviousLIA.addEventListener("click", () => {
   previousLIASection.hidden = false;
   internshipSection.hidden = true;
