@@ -112,6 +112,11 @@ function createInternshipCard(internship) {
 
   return internship.map(({ title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
     <article class="card">
+      <button type="button" class="bookmarkButton" data-id="${id}"
+        aria-label="Favoritmarkera annons" aria-pressed="${favoriteIds.includes(id)}">
+        ${favoriteIds.includes(id) ? "⭐" : "☆"}
+      </button>
+      
       <h3>${title}</h3>
       <p><b>${company}</b></p>
       <p>Stad: ${city}</p>
