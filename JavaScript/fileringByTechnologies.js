@@ -15,7 +15,12 @@ export function filteringByTechnologies(technologies) {
     <button class="applyFilter">
       Visa resultat
     </button>
+
+    <button type="button" class="clearFilter">
+    Rensa filter
+    </button>
   `;
+  // type button above makes sure the button doesn't try to send any forms
 }
 
 

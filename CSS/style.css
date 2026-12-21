@@ -44,9 +44,15 @@ and groups them together for a more professional look */
 }
 
 /* Styling for the input field of userPosition */
-.searchLocation input {
+.searchLocation input,
+#durationSelect,
+#county,
+#maxDistance {
   padding: 5px;
   font-size: 1rem;
+  margin-bottom: 1.1rem;
+  margin-top: 0.3rem;
+  cursor: pointer;
 }
 
 /* Styling for the submit button of userPosition */
@@ -57,10 +63,7 @@ and groups them together for a more professional look */
   border: none;
   border-radius: 6px;
   padding: 0.75rem 1rem;
-  margin-top: 1rem;
   cursor: pointer;
-  margin-top: 1rem;
-  /* position: relative; */
 }
 
 .locationMessage {
@@ -69,19 +72,11 @@ and groups them together for a more professional look */
   margin: 0;
 }
 
-/* Styling for the dropdown menu for max distance */
-#maxDistance {
-  padding: 5px;
-  font-size: 1rem;
-  margin: 4px;
-  margin-top: 10px;
-  margin-bottom: 20px;
-}
-
 /* ---------- Filtering -------- */
 
 .filterButton,
-.applyFilter {
+.applyFilter,
+.clearFilter {
   background: #4a76c7;
   color: white;
   font-weight: bold;
@@ -90,6 +85,7 @@ and groups them together for a more professional look */
   padding: 0.75rem 1rem;
   margin-top: 2rem;
   cursor: pointer;
+  min-width: 9rem; /*to give the apply and clear buttons the same width*/
 }
 
 /* Styling for the filter panel */
@@ -119,7 +115,8 @@ and groups them together for a more professional look */
 /* Hover effects for buttons and options */
 .filterButton:hover,
 .submit:hover,
-#maxDistance:hover,
+.clearFilter:hover,
+.applyFilter:hover,
 #tabInternship:hover,
 #tabPreviousLIA:hover,
 #tabSavedListings:hover {
