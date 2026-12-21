@@ -4,6 +4,7 @@ import { collectTechnologies } from "./technologies.js";
 import { renderLocationForm } from "./userLocationFunction.js";
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
+import { fillDurationSelect, filterByDuration } from "./durationFilter.js";
 
 import { renderPreviousLIAForm } from "./previousLIAForm.js";
 import { updateTabHitCount } from "./tabs.js";
@@ -19,6 +20,7 @@ let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty 
 let maxDistance = store.maxDistance ?? null; // Default to null if not set in store
 
 const distanceSelect = document.querySelector("#maxDistance");
+const durationSelect = document.querySelector("#durationSelect");
 
 if (maxDistance !== null) {
   distanceSelect.value = maxDistance; // Set the select value to the stored maxDistance if it exists
@@ -89,7 +91,7 @@ filterButton.addEventListener("click", () => {
 
 });
 
-// Applies the selected filters when the "apply filter" button is clicked.
+// Applies the selected filters when the "Visa resultat" button is clicked.
 applyFilterButton.addEventListener("click", () => {
 
   const checkedBoxes =
@@ -97,26 +99,10 @@ applyFilterButton.addEventListener("click", () => {
       '.filterPanel input[type="checkbox"]:checked'
     );
 
-  const selectedTechnologies =
-    [...checkedBoxes].map(
-      checkbox => checkbox.value
-    );
+  chosenTechnologies = [...checkedBoxes].map(checkbox => checkbox.value);
 
-  const filteredInternships =
-    filterInternships(
-      internships,
-      selectedTechnologies
-    );
-
-  document.querySelector(".cardInternship").innerHTML =
-    createInternshipCard(filteredInternships);
-
-  updateTabHitCount();
-
-  // Saves the user's filtration choices to localStorage using store.js
-  store.chosenTechnologies = selectedTechnologies;
-  store.save(); // Save the store object to localStorage
-
+  saveSettings();
+  showFilteredInternships();
 });
 
 // ---------------- Create internship cards ------------------
@@ -166,12 +152,21 @@ function expiredInternships() {
 // ---------------- Log distances ------------------
 
 // Store the original list of internships for distance calculations
-const allInternships = internships; 
+//const allInternships = internships; Code clean up, not used anymore
 
 let homeLocation = null; // The users's home location, set when a city is found.
 
-function logDistances(cityName) {
-  const city = cityName.trim().toLowerCase();
+function logDistances() { //Bug fix, cityName isn't used anymore
+
+  homeLocation = store.coordinates || null; //Bug fix, changed homeLocaton = homeInternship.location to store.coordinates to get the coordinates saved in store.
+  console.log("lat:", homeLocation.lat);
+  console.log("lng:", homeLocation.lng);
+  console.log("hemortens koordinater:", homeLocation);
+  console.log("Annonsens koordinater:", internships[0].location);
+ 
+  showFilteredInternships(); // Draw the cards again with the filter 
+  //Previous code below
+ /* const city = cityName.trim().toLowerCase();
   const homeInternship = allInternships.find(internship =>
     internship.city.toLowerCase() === city
   );
@@ -184,21 +179,30 @@ function logDistances(cityName) {
   showFilteredInternships(); // Draw the cards again with the filter
 
   // Log distances for each internship
-  for (const internship of internships) {
+ */ for (const internship of internships) {
     // Calculate the distance between the home internship and the current internship
-    const distance = distanceInKm(homeInternship.location, internship.location);
-    
-    // temporarily log the distance to verify it's being calculated correctly
-    console.log(internship.city, Math.round(distance), "km");
+    const distance = distanceInKm(homeLocation, internship.location);  //Bug fix, changed first argument, homeInternship.location, to homeLocation
   }
 }
+
+
 // Show the internship if its remote, if no max distance is chosen, or if it is close enough
 function shouldShowInternship(internship, distance) {
+
+  console.log( //added console.log to see each information.
+    internship.city, "Avstånd:", distance, ('km'),
+    "Maxavstånd:", maxDistance,
+    "remote:", internship.remote
+  );
   return internship.remote || maxDistance === null || distance <= maxDistance;
 }
+
 // Show only the internships that pass the rule, and update the hit count.
 function showFilteredInternships() {
-  const filtered = internships.filter(internship => {
+  const technologyMatches = filterInternships(internships, chosenTechnologies);
+  const durationMatches = filterByDuration(technologyMatches, durationSelect.value);
+
+  const filtered = durationMatches.filter(internship => {
     if (homeLocation === null) return true; // No city yet: show all
     const distance = distanceInKm(homeLocation, internship.location);
     return shouldShowInternship(internship, distance);
@@ -210,10 +214,30 @@ function showFilteredInternships() {
 
 expiredInternships();
 renderLocationForm(logDistances);
+fillDurationSelect(internships);
 // Show the form for previous LIA places.
 renderPreviousLIAForm();
-document.querySelector(".cardInternship").innerHTML = createInternshipCard(internships);
-updateTabHitCount();
+
+durationSelect.value = String(store.selectedWeeks ?? "");
+
+// Fall back to "Alla längde" if the saved option is unavailable
+if (durationSelect.selectedIndex === -1) {
+  durationSelect.value = "";
+}
+
+durationSelect.addEventListener("change", () => {
+  saveSettings();
+  showFilteredInternships();
+});
+
+const technologyCheckboxes = document.querySelectorAll(
+  'filterPanel input[type="checkbox"]'
+)
+for (const checkbox of technologyCheckboxes) {
+  checkbox.checked = chosenTechnologies.includes(checkbox.value);
+}
+
+showFilteredInternships();
 
 // ---------------- Save internships to local storage ------------------
 
@@ -221,6 +245,7 @@ function saveSettings() { // Save user settings to localStorage using store.js
   store.userLocation = userLocation;
   store.chosenTechnologies = chosenTechnologies;
   store.maxDistance = maxDistance;
+  store.selectedWeeks = durationSelect.value;
 
   store.save(); // Save the store object to localStorage
 }
