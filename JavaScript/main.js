@@ -110,11 +110,11 @@ applyFilterButton.addEventListener("click", () => {
 function createInternshipCard(internship) {
   const favoriteIds = store.favoriteIds || [];
 
-  return internship.map(({ title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
+  return internship.map(({ id, title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
     <article class="card">
       <button type="button" class="bookmarkButton" data-id="${id}"
         aria-label="Favoritmarkera annons" aria-pressed="${favoriteIds.includes(id)}">
-        ${favoriteIds.includes(id) ? "⭐" : "☆"}
+        ${favoriteIds.includes(id) ? "★" : "☆"}
       </button>
       
       <h3>${title}</h3>
@@ -257,6 +257,34 @@ const technologyCheckboxes = document.querySelectorAll(
 for (const checkbox of technologyCheckboxes) {
   checkbox.checked = chosenTechnologies.includes(checkbox.value);
 }
+
+// Bookmark button
+document.addEventListener("click", event => {
+  const button = event.target.closest(".bookmarkButton");
+
+  if (!button) {
+    return;
+  }
+
+  const id = Number(button.dataset.id);
+  const section = button.closest("section");
+  let favoriteIds = store.favoriteIds || [];
+
+  if (favoriteIds.includes(id)) {
+    favoriteIds = favoriteIds.filter(favoriteId => favoriteId !== id);
+  } else {
+    favoriteIds.push(id);
+  }
+
+  store.favoriteIds = favoriteIds;
+  store.save();
+  renderSavedListings();
+  showFilteredInternships();
+
+  const updateButton = section.querySelector(`.bookmarkButton[data-id="${id}"]`);
+  const buttonToFocus = updateButton || document.querySelector("#tabSavedListings");
+  buttonToFocus.focus();
+});
 
 showFilteredInternships();
 
