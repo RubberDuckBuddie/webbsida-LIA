@@ -183,6 +183,10 @@ to make it more readable on smaller screens */
   margin-top: 1rem;
 }
 
+.emptyBookmarkMessage{
+  text-align: center;
+  margin-top: 1rem;
+}
 /* ----------- Media Queries ----------- */
 
 /* changes layout based on screen-size */
