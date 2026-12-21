@@ -203,6 +203,7 @@ main {
 
 /* Styling for the internship cards in body*/
 .card {
+  position: relative;
   padding: 0 1rem;
   border: 3px solid rgb(106, 142, 196);
   border-radius: 10px;
@@ -213,6 +214,23 @@ main {
   margin-top: 15px;
 }
 
+.bookmarkButton {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bookmarkButton + h3 {
+  padding-right: 2.5rem;
+}
 /* Adjusts the layout of the deadline information 
 to make it more readable on smaller screens */
 .deadline .label {
@@ -227,6 +245,12 @@ to make it more readable on smaller screens */
   margin-top: 1rem;
 }
 
+.emptyBookmarkMessage,
+#savedListingMessage {
+  text-align: center;
+  margin-top: 1rem;
+  
+}
 /* Layout for the previous LIA form */
 .previousLIAForm {
   display: flex;
@@ -356,7 +380,8 @@ to make it more readable on smaller screens */
 
 /* changes layout based on screen-size */
 @media (min-width: 768px) {
-  .cardInternship {
+  .cardInternship,
+  #savedListingsCards {
     max-width: 700px;
     margin: 0 auto;
   }
@@ -388,7 +413,8 @@ to make it more readable on smaller screens */
 }
 
 @media (min-width: 1024px) {
-  .cardInternship {
+  .cardInternship,
+  #savedListingsCards {
     max-width: 900px;
     margin: 0 auto;
   }
