@@ -8,8 +8,8 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
   //Creates a form where the user can write their location and press search.
   let html = `<form class="searchLocation"><label>Vilken stad bor du i?
   <input type="text" name="location" required></label><br>
-  <label>Vilket län bor du i?
-    <select name="county" required>
+  <label >Vilket län bor du i?
+    <select id=county name="county" required>
       <option value="">Välj län</option>
         <option value="Blekinge County">Blekinge län</option>
         <option value="Dalarna County">Dalarnas län</option>

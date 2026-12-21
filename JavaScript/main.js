@@ -15,7 +15,6 @@ import store from './store.js';
 
 // ------------------- declarations -------------------
 
-let userLocation = store.location || 'None'; // Default location if not set in store
 let chosenTechnologies = store.chosenTechnologies || []; // Default to an empty array if not set in store
 let maxDistance = store.maxDistance ?? null; // Default to null if not set in store
 
@@ -35,7 +34,7 @@ distanceSelect.addEventListener("change", function() {
   saveSettings(); // Save the updated maxDistance to localStorage
   
   // temporarily log the maxDistance to verify it's being set correctly
-  console.log("Maxavståndet är nu: ", maxDistance);
+  // console.log("Maxavståndet är nu: ", maxDistance);
   showFilteredInternships(); // Draw the cards again when km changes
 });
 
@@ -61,7 +60,6 @@ try {
   }
 }
 catch (error) {
-  console.log(error);
   let html = `<h1>Något gick fel.</h1>`;
 
   document.querySelector("body").innerHTML = html;
@@ -79,9 +77,31 @@ const allTechnologies = collectTechnologies(internships);
 
 filterPanel.innerHTML =
   filteringByTechnologies(allTechnologies);
+
 const applyFilterButton =
   document.querySelector(".applyFilter");
 
+const clearFilterButton =
+  document.querySelector(".clearFilter");
+
+function applyAllFilters() {
+
+  // Find out which checkboxes have been checked, returns a NodeList. 
+  const checkedBoxes = document.querySelectorAll(
+    '.filterPanel input[type="checkbox"]:checked'
+  );
+
+  // Change NodeList to a new array with technologie names
+  chosenTechnologies = [...checkedBoxes].map(
+    checkbox => checkbox.value
+  );
+
+  // Save the users chosen filtering options
+  saveSettings();
+
+  // Filter and render internships
+  showFilteredInternships();
+}
 
 // Opens and closes the filter panel when the filter button is clicked.
 filterButton.addEventListener("click", () => {
@@ -91,19 +111,37 @@ filterButton.addEventListener("click", () => {
 
 });
 
-// Applies the selected filters when the "Visa resultat" button is clicked.
-applyFilterButton.addEventListener("click", () => {
+// Applies the selected filters when the "Visa resultat" button is clicked, 
+// now using the applyAllFilters function
+applyFilterButton.addEventListener(
+  "click",
+  applyAllFilters
+);
 
-  const checkedBoxes =
-    document.querySelectorAll(
-      '.filterPanel input[type="checkbox"]:checked'
-    );
+// Clears the filters
+clearFilterButton.addEventListener("click", () => {
 
-  chosenTechnologies = [...checkedBoxes].map(checkbox => checkbox.value);
+  // Resets the values of chosenTechnologies
+  chosenTechnologies = [];
+  maxDistance = null;
 
+  // Unticks all checkboxes
+  document.querySelectorAll(
+    '.filterPanel input[type="checkbox"]'
+  ).forEach(checkbox => {
+    checkbox.checked = false;
+  });
+
+  // resets the distance-menu and the internship length menu
+  distanceSelect.value = "";
+  durationSelect.value = "";
+
+  // Saves the changed
   saveSettings();
+
+  // Updates the internships shown
   showFilteredInternships();
-});
+})
 
 // ---------------- Create internship cards ------------------
 
@@ -174,17 +212,17 @@ function expiredInternships() {
 // Store the original list of internships for distance calculations
 //const allInternships = internships; Code clean up, not used anymore
 
-let homeLocation = null; // The users's home location, set when a city is found.
+let homeLocation = store.coordinates || null; // The users's home location, set when a city is found.
 
 function logDistances() { //Bug fix, cityName isn't used anymore
 
   homeLocation = store.coordinates || null; //Bug fix, changed homeLocaton = homeInternship.location to store.coordinates to get the coordinates saved in store.
-  console.log("lat:", homeLocation.lat);
-  console.log("lng:", homeLocation.lng);
-  console.log("hemortens koordinater:", homeLocation);
-  console.log("Annonsens koordinater:", internships[0].location);
+  // console.log("lat:", homeLocation.lat);
+  // console.log("lng:", homeLocation.lng);
+  // console.log("hemortens koordinater:", homeLocation);
+  // console.log("Annonsens koordinater:", internships[0].location);
  
-  showFilteredInternships(); // Draw the cards again with the filter 
+  applyAllFilters(); // Draw the cards again with the filter 
   //Previous code below
  /* const city = cityName.trim().toLowerCase();
   const homeInternship = allInternships.find(internship =>
@@ -209,31 +247,59 @@ function logDistances() { //Bug fix, cityName isn't used anymore
 // Show the internship if its remote, if no max distance is chosen, or if it is close enough
 function shouldShowInternship(internship, distance) {
 
-  console.log( //added console.log to see each information.
-    internship.city, "Avstånd:", distance, ('km'),
-    "Maxavstånd:", maxDistance,
-    "remote:", internship.remote
-  );
+  // console.log( //added console.log to see each information.
+  //   internship.city, "Avstånd:", distance, ('km'),
+  //   "Maxavstånd:", maxDistance,
+  //   "remote:", internship.remote
+  // );
   return internship.remote || maxDistance === null || distance <= maxDistance;
 }
 
 // Show only the internships that pass the rule, and update the hit count.
+// Work together with filterByTechnologies
 function showFilteredInternships() {
+
+  // Filter by chosen technologies
+  const technologyFiltered = filterInternships(
+    internships,
+    chosenTechnologies
+  );
+ 
+
   const technologyMatches = filterInternships(internships, chosenTechnologies);
+
+  // Filter by internship length
   const durationMatches = filterByDuration(technologyMatches, durationSelect.value);
 
+  // Filter by distance
   const filtered = durationMatches.filter(internship => {
     if (homeLocation === null) return true; // No city yet: show all
     const distance = distanceInKm(homeLocation, internship.location);
     return shouldShowInternship(internship, distance);
   });
 
-  document.querySelector(".cardInternship").innerHTML = createInternshipCard(filtered);
-  updateTabHitCount();
-}
+    // Show results from all filters
+    document.querySelector(".cardInternship").innerHTML =
+      createInternshipCard(filtered);
 
+  updateTabHitCount();
+  
+
+// These shows how the filtering effects the results of the search. 
+console.log("Antal före filtrering:", internships.length);
+
+console.log("Efter teknikfilter:", technologyMatches.length);
+
+console.log("Efter längdfilter:", durationMatches.length);
+
+console.log("Efter avståndsfilter:", filtered.length);
+  }
+
+// removes internships with an expired dates
 expiredInternships();
 renderSavedListings();
+// renders the form for the users chosen city. 
+// The function logDistances runs when a city has been given
 renderLocationForm(logDistances);
 fillDurationSelect(internships);
 // Show the form for previous LIA places.
@@ -241,7 +307,7 @@ renderPreviousLIAForm();
 
 durationSelect.value = String(store.selectedWeeks ?? "");
 
-// Fall back to "Alla längde" if the saved option is unavailable
+// Fall back to "Alla längder" if the saved option is unavailable
 if (durationSelect.selectedIndex === -1) {
   durationSelect.value = "";
 }
@@ -252,7 +318,7 @@ durationSelect.addEventListener("change", () => {
 });
 
 const technologyCheckboxes = document.querySelectorAll(
-  'filterPanel input[type="checkbox"]'
+  '.filterPanel input[type="checkbox"]'
 )
 for (const checkbox of technologyCheckboxes) {
   checkbox.checked = chosenTechnologies.includes(checkbox.value);
@@ -291,10 +357,9 @@ showFilteredInternships();
 // ---------------- Save internships to local storage ------------------
 
 function saveSettings() { // Save user settings to localStorage using store.js
-  store.userLocation = userLocation;
   store.chosenTechnologies = chosenTechnologies;
   store.maxDistance = maxDistance;
   store.selectedWeeks = durationSelect.value;
 
   store.save(); // Save the store object to localStorage
-}
+  }

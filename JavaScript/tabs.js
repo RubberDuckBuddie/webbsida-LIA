@@ -1,4 +1,4 @@
-import { renderHitCount } from "./hitCount.js"; 
+import { renderHitCount } from "./hitCount.js";
 
 // Find the buttons and the sections
 const tabInternship = document.querySelector("#tabInternship");
@@ -6,17 +6,20 @@ const tabPreviousLIA = document.querySelector("#tabPreviousLIA");
 const internshipSection = document.querySelector("#internshipSection");
 const previousLIASection = document.querySelector("#previousLIASection");
 const tabSavedListings = document.querySelector("#tabSavedListings");
-const saveListingSection = document.querySelector("#saveListingSection");
+const savedListingsSection = document.querySelector("#savedListingsSection");
+
 
 // Update the hit count to show how many cards are in the open tab
 export function updateTabHitCount() {
 
-  let activeSection = internshipSection;
-if (!saveListingSection.hidden) {
-  activeSection = saveListingSection;
-} else if (!previousLIASection.hidden) {
-  activeSection = previousLIASection;
-}
+  let activeSection;
+  if (!internshipSection.hidden) {
+    activeSection = internshipSection;
+  } else if (!previousLIASection.hidden) {
+    activeSection = previousLIASection;
+  } else {
+    activeSection = savedListingsSection;
+  }
   const cards = activeSection.querySelectorAll(".card");
   renderHitCount(cards.length);
 }
@@ -25,7 +28,7 @@ if (!saveListingSection.hidden) {
 tabInternship.addEventListener("click", () => {
   internshipSection.hidden = false;
   previousLIASection.hidden = true;
-  saveListingSection.hidden = true;
+  savedListingsSection.hidden = true;
   updateTabHitCount();
 });
 
@@ -33,14 +36,14 @@ tabInternship.addEventListener("click", () => {
 tabPreviousLIA.addEventListener("click", () => {
   previousLIASection.hidden = false;
   internshipSection.hidden = true;
-  saveListingSection.hidden = true;
+  savedListingsSection.hidden = true;
   updateTabHitCount();
 });
 
-// Click "Sparade annonser": show saveListing (bookmark), hide other tabs
+// Click "Sparade annonser": show saved listings.
 tabSavedListings.addEventListener("click", () => {
-  saveListingSection.hidden = false;
-  previousLIASection.hidden = true;
   internshipSection.hidden = true;
+  previousLIASection.hidden = true;
+  savedListingsSection.hidden = false;
   updateTabHitCount();
 });

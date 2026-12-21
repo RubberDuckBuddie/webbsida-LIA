@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Liaplatser</title>
   <link rel="stylesheet" href="./CSS/style.css">
 </head>
 
@@ -50,32 +50,55 @@
     </section>
   </header>
 
-<main class="results">
-      <!-- The number of hits is shown here. -->
-      <p class="hitCount"></p>
+  <main class="results">
+    <!-- The number of hits is shown here. -->
+    <p class="hitCount"></p>
 
-      <!-- Tab buttons. -->
-      <nav class="resultsHeader">
-        <button id="tabInternship">Annonser</button>
-        <button id="tabPreviousLIA">Tidigare Lia</button>
-        <button id="tabSavedListings">Sparade annonser</button>
-      </nav>
- </main>
+    <!-- Tab buttons. -->
+    <nav class="resultsHeader">
+      <button id="tabInternship">Annonser</button>
+      <button id="tabPreviousLIA">Tidigare Lia</button>
+      <button id="tabSavedListings">Sparade annonser</button>
+    </nav>
+  </main>
 
- 
 
-      <!-- Tab 1: visible from start. -->
-      <section id="internshipSection" class="cardInternship">
-      </section>
 
-      <!-- Tab 2: hidden from start. -->
-      <section id="previousLIASection" class="emptyLiaMessage" hidden>
-        <p>Det finns inga tidigare LIA-platser att visa.</p>
+  <!-- Tab 2: hidden from start. -->
+  <section id="previousLIASection" class="emptyLiaMessage" hidden>
+    <p id="emptyPreviousLIAMessage">
+      Det finns inga tidigare LIA-platser att visa.
+    </p>
 
-        <!-- Place for the previous LIA form. -->
-        <div class="previousLIAFormContainer"></div>
+    <button type="button" id="togglePreviousLIAForm" aria-expanded="false" aria-controls="previousLIAFormContainer">Lägg
+      till tidigare LIA</button>
 
-      </section>
+    <!-- Keep the form hidden until the button is clicked. -->
+    <div class="previousLIAFormContainer" id="previousLIAFormContainer" hidden></div>
+
+    <!-- Show saved LIA periods as cards. -->
+    <div id="previousLIACards"></div>
+  </section>
+  <!-- Tab 1: visible from start. -->
+  <section id="internshipSection" class="cardInternship">
+  </section>
+
+  <!-- Tab 2: hidden from start. -->
+  <section id="previousLIASection" class="emptyLiaMessage" hidden>
+    <p>Det finns inga tidigare LIA-platser att visa.</p>
+
+    <!-- Place for the previous LIA form. -->
+    <div class="previousLIAFormContainer"></div>
+
+  </section>
+  <!-- Tab 3: hidden from start. -->
+  <section id="savedListingsSection" hidden>
+    <p id="emptySavedListingsMessage" class="emptyLiaMessage">
+      Du har inga sparade annonser.
+    </p>
+    <div id="savedListingsCards"></div>
+  </section>
+
 
       <section id="saveListingSection" hidden>
         <p id="savedListingMessage">Du har inga sparade annonser än.</p>
