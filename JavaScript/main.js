@@ -108,6 +108,7 @@ applyFilterButton.addEventListener("click", () => {
 // ---------------- Create internship cards ------------------
 
 function createInternshipCard(internship) {
+  const favoriteIds = store.favoriteIds || [];
 
   return internship.map(({ title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
     <article class="card">
@@ -131,10 +132,24 @@ function createInternshipCard(internship) {
       <span class="label">Kontaktuppgifter: </span>
       <span class="contactDetails">${contact.name}<br>
       Email: <a href="mailto:${contact.email}">${contact.email}</a></span>
-      </p>
+      </p>   
       
     </article>
   `).join('');
+}
+
+function renderSavedListings() {
+  const favoriteIds = store.favoriteIds || [];
+
+  const savedInternships = internships.filter(internship => {
+    return favoriteIds.includes(internship.id);
+  });
+
+  const message = document.querySelector("#savedListingMessage");
+  const cards = document.querySelector("#savedListingCards");
+
+  message.hidden = savedInternships.length > 0;
+  cards.innerHTML = createInternshipCard(savedInternships);
 }
 
 function expiredInternships() {
@@ -213,6 +228,7 @@ function showFilteredInternships() {
 }
 
 expiredInternships();
+renderSavedListings();
 renderLocationForm(logDistances);
 fillDurationSelect(internships);
 // Show the form for previous LIA places.
