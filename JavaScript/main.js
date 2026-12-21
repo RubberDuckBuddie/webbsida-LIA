@@ -148,7 +148,7 @@ clearFilterButton.addEventListener("click", () => {
 function createInternshipCard(internship) {
   const favoriteIds = store.favoriteIds || [];
 
-  return internship.map(({ id, title, company, city, applicationDeadline, technologies, startDate, weeks, contact,}) => `
+  return internship.map(({ id, title, company, city, applicationDeadline, technologies, startDate, weeks, contact }) => `
     <article class="card">
       <button type="button" class="bookmarkButton" data-id="${id}"
         aria-label="Favoritmarkera annons" aria-pressed="${favoriteIds.includes(id)}">
@@ -188,8 +188,8 @@ function renderSavedListings() {
     return favoriteIds.includes(internship.id);
   });
 
-  const message = document.querySelector("#savedListingMessage");
-  const cards = document.querySelector("#savedListingCards");
+  const message = document.querySelector("#emptySavedListingsMessage");
+  const cards = document.querySelector("#savedListingsCards");
 
   message.hidden = savedInternships.length > 0;
   cards.innerHTML = createInternshipCard(savedInternships);
