@@ -187,11 +187,6 @@ function createInternshipCard(internship) {
     </article>
   `).join('');
 }
-const fields = document.querySelectorAll("input[id], textarea[id], select[id]");
-
-const ids = [...fields].map(field => field.id);
-
-console.log(ids.filter((id, index) => ids.indexOf(id) !== index));
   
 function renderSavedListings() {
   const favoriteIds = store.favoriteIds || [];
