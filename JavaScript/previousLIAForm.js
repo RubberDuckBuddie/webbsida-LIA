@@ -107,7 +107,7 @@ export function renderPreviousLIAForm() {
 
     // Change the button text when the form opens or closes.
     if (formContainer.hidden) {
-      toggleButton.textContent = "Lägg till tidigare LIA";
+      toggleButton.textContent = "Lägg till ny annons";
     } else {
       toggleButton.textContent = "Stäng formuläret";
     }
