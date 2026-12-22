@@ -56,8 +56,7 @@ and groups them together for a more professional look */
 }
 
 /* Styling for the submit button of userPosition */
-.submit
- {
+.submit {
   background: #4a76c7;
   color: white;
   font-weight: bold;
@@ -89,19 +88,19 @@ and groups them together for a more professional look */
   color: #243b53;
 }
 
- .saveNoteButton {
-   align-self: flex-end;
-   padding: 10px 18px;
-   background-color: #4c78c4;
-   color: white;
-   border: none;
-   border-radius: 6px;
-   font-family: inherit;
-   font-size: 0.9rem;
-   font-weight: 600;
-   cursor: pointer;
-   margin-bottom: 1rem;
- }
+.saveNoteButton {
+  align-self: flex-end;
+  padding: 10px 18px;
+  background-color: #4c78c4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
 
 .internshipNotes {
   display: flex;
@@ -126,7 +125,8 @@ and groups them together for a more professional look */
   padding: 0.75rem 1rem;
   margin-top: 2rem;
   cursor: pointer;
-  min-width: 9rem; /*to give the apply and clear buttons the same width*/
+  min-width: 9rem;
+  /*to give the apply and clear buttons the same width*/
 }
 
 /* Styling for the filter panel */
@@ -194,6 +194,13 @@ main {
   font-size: 1rem;
 }
 
+/* Keep the active tab highlighted. */
+.resultsHeader button[aria-pressed="true"] {
+  background-color: #365fa8;
+  color: white;
+  font-weight: bold;
+}
+
 /* Make keyboard focus easier to see. */
 .resultsHeader button:focus-visible {
   outline: 2px solid black;
@@ -220,6 +227,7 @@ main {
   padding: 0 1rem;
   border: 3px solid rgb(106, 142, 196);
   border-radius: 10px;
+  border-left-width: 4px;
   max-width: 90%;
   display: flex;
   flex-direction: column;
@@ -246,9 +254,10 @@ main {
   cursor: pointer;
 }
 
-.bookmarkButton + h3 {
+.bookmarkButton+h3 {
   padding-right: 2.5rem;
 }
+
 /* Adjusts the layout of the deadline information 
 to make it more readable on smaller screens */
 .deadline .label {
@@ -267,8 +276,9 @@ to make it more readable on smaller screens */
 #savedListingMessage {
   text-align: center;
   margin-top: 1rem;
-  
+
 }
+
 /* Layout for the previous LIA form */
 .previousLIAForm {
   display: flex;
@@ -332,11 +342,12 @@ to make it more readable on smaller screens */
   margin: 16px auto;
   padding: 0 16px;
 }
+
 /* Make previous LIA cards easier to read. */
 #previousLIACards .card {
   text-align: left;
   overflow-wrap: anywhere;
-  border: 1px solid #365fa8;
+  /* border: 1px solid #365fa8; */
   border-left-width: 4px;
   padding-bottom: 12px;
   margin: 0;
@@ -357,6 +368,7 @@ to make it more readable on smaller screens */
 #previousLIACards .card .liaCompany {
   margin: 4px 0 12px;
 }
+
 /* Separate description and contact details. */
 #previousLIACards .card .liaDescription,
 #previousLIACards .card .liaContactStart {
@@ -383,15 +395,16 @@ to make it more readable on smaller screens */
   outline-offset: 3px;
 }
 
-/*small red design for the delete button*/
+/* Small red design for the delete button*/
 .deleteLIAButton {
   align-self: flex-end;
   background-color: transparent;
   color: #a83232;
+  font-weight: bold;
   border: 1px solid #a83232;
   border-radius: 6px;
   padding: 8px 16px;
-  margin-top: 12px;
+  margin-top: auto;
   cursor: pointer;
 }
 
@@ -399,6 +412,7 @@ to make it more readable on smaller screens */
 .deleteLIAButton:hover {
   background-color: #a83232;
   color: white;
+  font-weight: bold;
 }
 
 /* Keep the tab buttons aligned on smaller screens. */
@@ -419,6 +433,7 @@ to make it more readable on smaller screens */
 
 /* changes layout based on screen-size */
 @media (min-width: 768px) {
+
   .cardInternship,
   #savedListingsCards,
   #savedListingsSection {
@@ -453,6 +468,7 @@ to make it more readable on smaller screens */
 }
 
 @media (min-width: 1024px) {
+
   .cardInternship,
   #savedListingsCards,
   #savedListingsSection {
