@@ -194,6 +194,13 @@ main {
   font-size: 1rem;
 }
 
+/* Keep the active tab highlighted. */
+.resultsHeader button[aria-pressed="true"] {
+  background-color: #365fa8;
+  color: white;
+  font-weight: bold;
+}
+
 /* Make keyboard focus easier to see. */
 .resultsHeader button:focus-visible {
   outline: 2px solid black;
@@ -388,11 +395,12 @@ to make it more readable on smaller screens */
   outline-offset: 3px;
 }
 
-/*small red design for the delete button*/
+/* Small red design for the delete button*/
 .deleteLIAButton {
   align-self: flex-end;
   background-color: transparent;
   color: #a83232;
+  font-weight: bold;
   border: 1px solid #a83232;
   border-radius: 6px;
   padding: 8px 16px;
