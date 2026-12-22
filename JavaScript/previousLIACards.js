@@ -1,6 +1,6 @@
 import store from "./store.js";
 import { updateTabHitCount } from "./tabs.js";
-
+import { createDeleteButton } from "./deleteButtonForLIACards.js";
 
 // Show saved LIA periods as cards.
 export function renderPreviousLIACards() {
@@ -78,6 +78,11 @@ export function renderPreviousLIACards() {
       }
       card.append(paragraph);
     }
+
+    // Create a delete button for the specific LIA period,
+    // add it to the card and display the completed card.
+    const deleteButton = createDeleteButton(lia.id);
+    card.append(deleteButton);
 
     container.append(card);
   }

@@ -7,6 +7,16 @@ import { renderPreviousLIACards } from "./previousLIACards.js";
 export function renderPreviousLIAForm() {
   // Use saved LIA periods or start with an empty list.
   store.previousLIA = store.previousLIA || [];
+
+  // Loop through the saved LIA periods and assign
+  // a unique ID to each period that does not already have one.
+  for (const lia of store.previousLIA) {
+    if (!lia.id) {
+      lia.id = crypto.randomUUID();
+    }
+  }
+  // Save the updated array to localStorage.
+  store.save();
   renderPreviousLIACards();
   // Create the form for completed LIA periods.
   // Input patterns require at least one letter or number.
@@ -155,6 +165,9 @@ export function renderPreviousLIAForm() {
       // Remove the separate contact properties to avoid duplicates.
       delete formData.contactName;
       delete formData.contactEmail;
+
+      //Generate a unique ID fpr the lia card.
+      formData.id = crypto.randomUUID();
 
       // Add the LIA period to the list and save it.
       store.previousLIA.push(formData);
