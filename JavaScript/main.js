@@ -5,7 +5,7 @@ import { renderLocationForm } from "./userLocationFunction.js";
 import { filteringByTechnologies, filterInternships } from "./fileringByTechnologies.js";
 import { distanceInKm } from "./distanceCalculator.js"; // Get the function that calculates the distance between two locations.
 import { fillDurationSelect, filterByDuration } from "./durationFilter.js";
-
+import { saveInternshipNote, getInternshipNotes } from "./internshipNotes.js"; //Handles users notes
 import { renderPreviousLIAForm } from "./previousLIAForm.js";
 import { updateTabHitCount } from "./tabs.js";
 
@@ -146,6 +146,10 @@ clearFilterButton.addEventListener("click", () => {
 // ---------------- Create internship cards ------------------
 
 function createInternshipCard(internship) {
+  // Fetch previously saved notes
+  const savedNotes = getInternshipNotes();
+
+  // Fetch saved favorites
   const favoriteIds = store.favoriteIds || [];
 
   return internship.map(({ id, title, company, city, applicationDeadline, technologies, startDate, weeks, contact }) => `
@@ -175,12 +179,15 @@ function createInternshipCard(internship) {
       <span class="label">Kontaktuppgifter: </span>
       <span class="contactDetails">${contact.name}<br>
       Email: <a href="mailto:${contact.email}">${contact.email}</a></span>
-      </p>   
-      
+      </p>
+      <div class="internshipNotes">
+      <textarea aria-label="Anteckning för ${company}" placeholder="Skriv en anteckning...">${savedNotes[id] ?? ""}</textarea>
+      <button type="button" class="saveNoteButton" data-id="${id}">Spara anteckning</button>
+      </div>
     </article>
   `).join('');
 }
-
+  
 function renderSavedListings() {
   const favoriteIds = store.favoriteIds || [];
 
@@ -280,7 +287,30 @@ function showFilteredInternships() {
 
     // Show results from all filters
     document.querySelector("#internshipCards").innerHTML =
-      createInternshipCard(filtered);
+    createInternshipCard(filtered);
+  
+  // Grabs the card element
+  const cardContainer = document.querySelector(".cardInternship");
+
+  // Listens for clicks on the internship cards
+  cardContainer.addEventListener("click", (event) => {
+
+    // Click for saving note 
+    const button = event.target.closest(".saveNoteButton");
+
+    // If not a click to save a note, continue
+    if (!button) return;
+
+    const id = button.dataset.id;
+    // Gets the input from the textarea closest to the internshipNotes button
+    const notesContainer = button.closest(".internshipNotes");
+    const textarea = notesContainer.querySelector("textarea");
+    // Grabs the text in the textarea
+    const note = textarea.value;
+
+    // Save results
+    saveInternshipNote(id, note);
+  });
 
   updateTabHitCount();
   
