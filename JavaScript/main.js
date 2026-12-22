@@ -260,7 +260,7 @@ function showFilteredInternships() {
   });
 
     // Show results from all filters
-    document.querySelector(".cardInternship").innerHTML =
+    document.querySelector("#internshipCards").innerHTML =
     createInternshipCard(filtered);
   
   // Grabs the card element

@@ -200,6 +200,18 @@ main {
   outline-offset: 3px;
 }
 
+/* Styling for the section headings. */
+.sectionHeading {
+  margin: 20px 16px 12px;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: #365fa8;
+  text-align: left;
+  min-height: 44px;
+}
+
+
 /* ----------- body ----------- */
 
 /* Styling for the internship cards in body*/
@@ -213,6 +225,11 @@ main {
   flex-direction: column;
   margin: 1rem;
   margin-top: 15px;
+}
+
+/* Allow long email adresses to wrap. */
+.contactDetails a {
+  overflow-wrap: anywhere;
 }
 
 .bookmarkButton {
@@ -351,14 +368,17 @@ to make it more readable on smaller screens */
 #previousLIACards .liaDescription strong {
   display: block;
 }
+
 /* Style the email link. */
-#previousLIACards .card a {
+#previousLIACards .card a,
+.contactDetails a {
   color: #365fa8;
   text-decoration: underline;
 }
 
 /* Show keyboard focus on links. */
-#previousLIACards .card a:focus-visible {
+#previousLIACards .card a:focus-visible,
+.contactDetails a:focus-visible {
   outline: 3px solid black;
   outline-offset: 3px;
 }
@@ -400,7 +420,8 @@ to make it more readable on smaller screens */
 /* changes layout based on screen-size */
 @media (min-width: 768px) {
   .cardInternship,
-  #savedListingsCards {
+  #savedListingsCards,
+  #savedListingsSection {
     max-width: 700px;
     margin: 0 auto;
   }
@@ -433,7 +454,8 @@ to make it more readable on smaller screens */
 
 @media (min-width: 1024px) {
   .cardInternship,
-  #savedListingsCards {
+  #savedListingsCards,
+  #savedListingsSection {
     max-width: 900px;
     margin: 0 auto;
   }
