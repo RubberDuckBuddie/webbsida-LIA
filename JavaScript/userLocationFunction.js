@@ -46,16 +46,6 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
   document.querySelector(".searchLocation").addEventListener("submit", formReader(async (formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
 
     document.querySelector(".locationMessage").textContent = "";
-    
-    console.log(formData)
-    const location = formData.location.trim();  //declares the value location.
-
-    //Makes sure there is a valid input, if not the error message is shown. 
-    // Catches multiple spaces as input
-    if (!location) {
-      showMessage("Ingen stad med det namnet hittades");
-      return;
-    }
 
     store.location = formData.location.trim().toLowerCase();  // gives the value from the input with the name "location" to store.
     store.county = formData.county
