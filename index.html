@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liaplatser</title>
+  <meta name="description" content="Hitta LIA-platser, filtrera annonser, spara favoriter och dokumentera tidigare LIA-perioder.">
   <link rel="stylesheet" href="./CSS/style.css">
 </head>
 
@@ -35,7 +36,7 @@
         </div>
 
         <div>
-          <label for="durationSelect">LIA-periodens längd</label>
+          <label for="durationSelect">LIA-periodens längd:</label>
           <select id="durationSelect">
             <option value="">Alla längder</option>
           </select>
@@ -57,8 +58,8 @@
     <!-- Tab buttons. -->
     <nav class="resultsHeader">
       <button id="tabInternship">Annonser</button>
-      <button id="tabPreviousLIA">Tidigare Lia</button>
-      <button id="tabSavedListings">Sparade annonser</button>
+      <button id="tabPreviousLIA">Mina annonser</button>
+      <button id="tabSavedListings">Favoriter ★</button>
     </nav>
   </main>
 
@@ -71,7 +72,7 @@
     </p>
 
     <button type="button" id="togglePreviousLIAForm" aria-expanded="false" aria-controls="previousLIAFormContainer">Lägg
-      till tidigare LIA</button>
+      till ny annons</button>
 
     <!-- Keep the form hidden until the button is clicked. -->
     <div class="previousLIAFormContainer" id="previousLIAFormContainer" hidden></div>
