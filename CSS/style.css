@@ -56,7 +56,8 @@ and groups them together for a more professional look */
 }
 
 /* Styling for the submit button of userPosition */
-.submit {
+.submit
+ {
   background: #4a76c7;
   color: white;
   font-weight: bold;
@@ -360,6 +361,24 @@ to make it more readable on smaller screens */
 #previousLIACards .card a:focus-visible {
   outline: 3px solid black;
   outline-offset: 3px;
+}
+
+/*small red design for the delete button*/
+.deleteLIAButton {
+  align-self: flex-end;
+  background-color: transparent;
+  color: #a83232;
+  border: 1px solid #a83232;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+/*inverts the red and white colors when hovering over the button*/
+.deleteLIAButton:hover {
+  background-color: #a83232;
+  color: white;
 }
 
 /* Keep the tab buttons aligned on smaller screens. */
