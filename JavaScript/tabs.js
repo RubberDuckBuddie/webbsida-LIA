@@ -22,6 +22,12 @@ export function updateTabHitCount() {
   }
   const cards = activeSection.querySelectorAll(".card");
   renderHitCount(cards.length);
+
+  // Mark the active tab.
+  tabInternship.setAttribute("aria-pressed", !internshipSection.hidden);
+  tabPreviousLIA.setAttribute("aria-pressed", !previousLIASection.hidden);
+  tabSavedListings.setAttribute("aria-pressed",
+  !savedListingsSection.hidden);
 }
 
 // Click "Annonser": show internship, hide other tabs
