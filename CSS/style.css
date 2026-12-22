@@ -73,6 +73,46 @@ and groups them together for a more professional look */
   margin: 0;
 }
 
+.internshipNotes textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  box-sizing: border-box;
+
+  padding: 12px;
+  border: 1px solid #a9bfdf;
+  border-radius: 8px;
+  background-color: #f7faff;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #243b53;
+}
+
+ .saveNoteButton {
+   align-self: flex-end;
+   padding: 10px 18px;
+   background-color: #4c78c4;
+   color: white;
+   border: none;
+   border-radius: 6px;
+   font-family: inherit;
+   font-size: 0.9rem;
+   font-weight: 600;
+   cursor: pointer;
+   margin-bottom: 1rem;
+ }
+
+.internshipNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #d5dfef;
+}
+
+
 /* ---------- Filtering -------- */
 
 .filterButton,
@@ -120,7 +160,8 @@ and groups them together for a more professional look */
 .applyFilter:hover,
 #tabInternship:hover,
 #tabPreviousLIA:hover,
-#tabSavedListings:hover {
+#tabSavedListings:hover,
+.saveNoteButton:hover {
   color: white;
   background: #365fa8;
   cursor: pointer;
