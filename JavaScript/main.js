@@ -149,7 +149,7 @@ function createInternshipCard(internship) {
   // Fetch saved favorites
   const favoriteIds = store.favoriteIds || [];
 
-  return internship.map(({ id, title, company, city, applicationDeadline, technologies, startDate, weeks, contact }) => `
+  return internship.map(({ description, id, title, company, city, applicationDeadline, technologies, startDate, weeks, contact }) => `
     <article class="card">
       <button type="button" class="bookmarkButton" data-id="${id}"
         aria-label="Favoritmarkera annons" aria-pressed="${favoriteIds.includes(id)}">
@@ -157,26 +157,27 @@ function createInternshipCard(internship) {
       </button>
       
       <h3>${title}</h3>
-      <p><b>${company}</b></p>
-      <p>Stad: ${city}</p>
-      <p>Tekniker: ${technologies.join(', ')}</p>
+      <p class="companyName"><b>Företag: </b>${company}</p>
+      <p class="companyCity"><b>Stad: </b>${city}</p>
+      <p class="cardTechnologies"><b>Tekniker: </b>${technologies.join(', ')}</p>
       <p class="startDate">
-      <span class="label">Startdatum: </span>
+      <span class="label"><b>Startdatum: </b></span>
       <span class="date">${startDate}</span>
       </p>
-      <p class="startDate">
-      <span class="label">Antal veckor: </span>
+      <p class="internshipLength">
+      <span class="label"><b>Antal veckor: </b></span>
       <span class="date">${weeks}</span>
       </p>
       <p class="deadline">
-        <span class="label">Sista ansökningsdag:</span>
+        <span class="label"><b>Sista ansökningsdag:</b></span>
         <span class="date">${applicationDeadline}</span>
       </p>
-      <p class="startDate">
-      <span class="label">Kontaktuppgifter: </span>
+      <p class="contactInformation">
+      <span class="label"><b>Kontaktuppgifter: </b></span>
       <span class="contactDetails">${contact.name}<br>
-      Email: <a href="mailto:${contact.email}">${contact.email}</a></span>
+      <b>Email: </b><a href="mailto:${contact.email}">${contact.email}</a></span>
       </p>
+      <p class=cardDescription><b>Information: </b>${description}</p>
       <div class="internshipNotes">
       <textarea aria-label="Anteckning för ${company}" placeholder="Skriv en anteckning...">${savedNotes[id] ?? ""}</textarea>
       <button type="button" class="saveNoteButton" data-id="${id}">Spara anteckning</button>

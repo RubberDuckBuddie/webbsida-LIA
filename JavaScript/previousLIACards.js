@@ -17,14 +17,17 @@ export function renderPreviousLIACards() {
     // Show the company name.
     const company = document.createElement("p");
     company.classList.add("liaCompany");
-    company.textContent = lia.company;
+    const companyLabel = document.createElement("strong");
+    companyLabel.textContent = "Företag:";
+
+    company.append(companyLabel, " ", lia.company);
 
     // Store each label and its value.
     const details = [
-      { label: "Ort", value: lia.city },
-      { label: "På distans", value: lia.remote ? "Ja" : "Nej" },
-      { label: "Tekniker", value: lia.technologies.join(", ") },
-      { label: "LIA-period", value: `${lia.startDate} - ${lia.endDate}` }
+      { label: "Ort", value: lia.city, className: "liaCounty" },
+      { label: "På distans", value: lia.remote ? "Ja" : "Nej", className: "liaRemote" },
+      { label: "Tekniker", value: lia.technologies.join(", "), className: "liaTechnologies" },
+      { label: "LIA-period", value: `${lia.startDate} - ${lia.endDate}`, className: "liaPeriod" }
     ];
 
 
