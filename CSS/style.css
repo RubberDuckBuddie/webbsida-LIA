@@ -260,7 +260,19 @@ main {
 
 /* Adjusts the layout of the deadline information 
 to make it more readable on smaller screens */
-.deadline .label {
+.deadline .label,
+.contactInformation,
+.cardTechnologies,
+.liaTechnologies,
+.liaPeriod,
+.cardDescription,
+.date,
+.companyName,
+.companyCity,
+.liaCounty,
+.liaRemote,
+.liaContactStart,
+.liaCompany {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
