@@ -32,9 +32,6 @@ distanceSelect.addEventListener("change", function() {
     maxDistance = Number(distanceSelect.value);
   }
   saveSettings(); // Save the updated maxDistance to localStorage
-  
-  // temporarily log the maxDistance to verify it's being set correctly
-  // console.log("Maxavståndet är nu: ", maxDistance);
   showFilteredInternships(); // Draw the cards again when km changes
 });
 
@@ -217,27 +214,9 @@ let homeLocation = store.coordinates || null; // The users's home location, set 
 function logDistances() { //Bug fix, cityName isn't used anymore
 
   homeLocation = store.coordinates || null; //Bug fix, changed homeLocaton = homeInternship.location to store.coordinates to get the coordinates saved in store.
-  // console.log("lat:", homeLocation.lat);
-  // console.log("lng:", homeLocation.lng);
-  // console.log("hemortens koordinater:", homeLocation);
-  // console.log("Annonsens koordinater:", internships[0].location);
  
   applyAllFilters(); // Draw the cards again with the filter 
-  //Previous code below
- /* const city = cityName.trim().toLowerCase();
-  const homeInternship = allInternships.find(internship =>
-    internship.city.toLowerCase() === city
-  );
-  // If the city is not found, log a message and return early
-  if (!homeInternship) {
-    console.log("Stad hittades inte:", cityName);
-    return;
-  }
-  homeLocation = homeInternship.location; // Remember where the user lives
-  showFilteredInternships(); // Draw the cards again with the filter
-
-  // Log distances for each internship
- */ for (const internship of internships) {
+    for (const internship of internships) {
     // Calculate the distance between the home internship and the current internship
     const distance = distanceInKm(homeLocation, internship.location);  //Bug fix, changed first argument, homeInternship.location, to homeLocation
   }
@@ -247,11 +226,6 @@ function logDistances() { //Bug fix, cityName isn't used anymore
 // Show the internship if its remote, if no max distance is chosen, or if it is close enough
 function shouldShowInternship(internship, distance) {
 
-  // console.log( //added console.log to see each information.
-  //   internship.city, "Avstånd:", distance, ('km'),
-  //   "Maxavstånd:", maxDistance,
-  //   "remote:", internship.remote
-  // );
   return internship.remote || maxDistance === null || distance <= maxDistance;
 }
 
@@ -283,17 +257,7 @@ function showFilteredInternships() {
       createInternshipCard(filtered);
 
   updateTabHitCount();
-  
-
-// These shows how the filtering effects the results of the search. 
-console.log("Antal före filtrering:", internships.length);
-
-console.log("Efter teknikfilter:", technologyMatches.length);
-
-console.log("Efter längdfilter:", durationMatches.length);
-
-console.log("Efter avståndsfilter:", filtered.length);
-  }
+}
 
 // removes internships with an expired dates
 expiredInternships();
