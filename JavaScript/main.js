@@ -8,9 +8,6 @@ import { fillDurationSelect, filterByDuration } from "./durationFilter.js";
 import { saveInternshipNote, getInternshipNotes } from "./internshipNotes.js"; //Handles users notes
 import { renderPreviousLIAForm } from "./previousLIAForm.js";
 import { updateTabHitCount } from "./tabs.js";
-
-// ---------------- imports ------------------
-
 import store from './store.js';
 
 // ------------------- declarations -------------------
@@ -25,7 +22,7 @@ if (maxDistance !== null) {
   distanceSelect.value = maxDistance; // Set the select value to the stored maxDistance if it exists
 }
 
-distanceSelect.addEventListener("change", function() {
+distanceSelect.addEventListener("change", function () {
   if (distanceSelect.value === "") {
     maxDistance = null; // Reset to null if no distance is selected
   } else {
@@ -35,7 +32,7 @@ distanceSelect.addEventListener("change", function() {
   showFilteredInternships(); // Draw the cards again when km changes
 });
 
-// ---------------- Catch empy json ------------------
+// ---------------- Catch empty json ------------------
 
 let internships = [];
 
@@ -44,9 +41,9 @@ try {
 
   if (!response.ok) {
     let html = `<h1>Kunde inte ladda annonsfilen.</h1>`;
-
     document.querySelector("body").innerHTML = html;
   }
+
   else {
     internships = await response.json();
 
@@ -56,9 +53,9 @@ try {
     }
   }
 }
+
 catch (error) {
   let html = `<h1>Något gick fel.</h1>`;
-
   document.querySelector("body").innerHTML = html;
 }
 
@@ -68,7 +65,6 @@ const filterButton =
   document.querySelector(".filterButton");
 const filterPanel =
   document.querySelector(".filterPanel");
-
 
 const allTechnologies = collectTechnologies(internships);
 
@@ -88,7 +84,7 @@ function applyAllFilters() {
     '.filterPanel input[type="checkbox"]:checked'
   );
 
-  // Change NodeList to a new array with technologie names
+  // Change NodeList to a new array with technology names
   chosenTechnologies = [...checkedBoxes].map(
     checkbox => checkbox.value
   );
@@ -105,7 +101,6 @@ filterButton.addEventListener("click", () => {
 
   filterPanel.hidden =
     !filterPanel.hidden;
-
 });
 
 // Applies the selected filters when the "Visa resultat" button is clicked, 
@@ -138,7 +133,7 @@ clearFilterButton.addEventListener("click", () => {
 
   // Updates the internships shown
   showFilteredInternships();
-})
+});
 
 // ---------------- Create internship cards ------------------
 
@@ -185,7 +180,7 @@ function createInternshipCard(internship) {
     </article>
   `).join('');
 }
-  
+
 function renderSavedListings() {
   const favoriteIds = store.favoriteIds || [];
 
@@ -202,36 +197,36 @@ function renderSavedListings() {
 
 function expiredInternships() {
 
-    let today = new Date();
-    today.setHours(0, 0, 0, 0); //makes the date avalible until 00.00 at midnight for the next date.
+  //makes the date avalible until 00.00 at midnight for 
+  // the next date.
+  let today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-    internships = internships.filter(internship => {  //filters through the internships individual object and only shows what is returned true.
+  //filters through the internships individual 
+  //object and only shows what is returned true.
+  internships = internships.filter(internship => {
 
-      let deadline = new Date(internship.applicationDeadline);
-      return deadline >= today; //Compares the todays date to the expiry date of the deadline
-    });
+    //Compares the todays date to the expiry date of the deadline
+    let deadline = new Date(internship.applicationDeadline);
+    return deadline >= today;
+  });
 }
 
 // ---------------- Log distances ------------------
 
 // Store the original list of internships for distance calculations
-//const allInternships = internships; Code clean up, not used anymore
+// Stores the users's home location, set when a city is found.
+let homeLocation = store.coordinates || null;
 
-let homeLocation = store.coordinates || null; // The users's home location, set when a city is found.
+function logDistances() {
+  homeLocation = store.coordinates || null;
 
-function logDistances() { //Bug fix, cityName isn't used anymore
-
-  homeLocation = store.coordinates || null; //Bug fix, changed homeLocaton = homeInternship.location to store.coordinates to get the coordinates saved in store.
- 
-  applyAllFilters(); // Draw the cards again with the filter 
-    for (const internship of internships) {
-    // Calculate the distance between the home internship and the current internship
-    const distance = distanceInKm(homeLocation, internship.location);  //Bug fix, changed first argument, homeInternship.location, to homeLocation
-  }
+  // Draw the cards again with the filter 
+  applyAllFilters();
 }
 
-
-// Show the internship if its remote, if no max distance is chosen, or if it is close enough
+// Show the internship if its remote, if no max 
+// distance is chosen, or if it is close enough
 function shouldShowInternship(internship, distance) {
 
   return internship.remote || maxDistance === null || distance <= maxDistance;
@@ -242,12 +237,6 @@ function shouldShowInternship(internship, distance) {
 function showFilteredInternships() {
 
   // Filter by chosen technologies
-  const technologyFiltered = filterInternships(
-    internships,
-    chosenTechnologies
-  );
- 
-
   const technologyMatches = filterInternships(internships, chosenTechnologies);
 
   // Filter by internship length
@@ -260,43 +249,41 @@ function showFilteredInternships() {
     return shouldShowInternship(internship, distance);
   });
 
-    // Show results from all filters
-    document.querySelector("#internshipCards").innerHTML =
+  // Show results from all filters
+  document.querySelector("#internshipCards").innerHTML =
     createInternshipCard(filtered);
-  
-  // Grabs the card element
-  const cardContainer = document.querySelector(".cardInternship");
-
-  // Listens for clicks on the internship cards
-  cardContainer.addEventListener("click", (event) => {
-
-    // Click for saving note 
-    const button = event.target.closest(".saveNoteButton");
-
-    // If not a click to save a note, continue
-    if (!button) return;
-
-    const id = button.dataset.id;
-    // Gets the input from the textarea closest to the internshipNotes button
-    const notesContainer = button.closest(".internshipNotes");
-    const textarea = notesContainer.querySelector("textarea");
-    // Grabs the text in the textarea
-    const note = textarea.value;
-
-    // Save results
-    saveInternshipNote(id, note);
-  });
 
   updateTabHitCount();
 }
 
-// removes internships with an expired dates
+// Listens for clicks to save notes in both tabs.
+document.addEventListener("click", (event) => {
+
+  // Click for saving note 
+  const button = event.target.closest(".saveNoteButton");
+
+  // If not a click to save a note, continue
+  if (!button) return;
+
+  const id = button.dataset.id;
+  // Gets the input from the textarea closest to the internshipNotes button
+  const notesContainer = button.closest(".internshipNotes");
+  const textarea = notesContainer.querySelector("textarea");
+  // Grabs the text in the textarea
+  const note = textarea.value;
+
+  // Save results
+  saveInternshipNote(id, note);
+});
+
+// removes internships with expired dates.
 expiredInternships();
 renderSavedListings();
 // renders the form for the users chosen city. 
 // The function logDistances runs when a city has been given
 renderLocationForm(logDistances);
 fillDurationSelect(internships);
+
 // Show the form for previous LIA places.
 renderPreviousLIAForm();
 
@@ -314,7 +301,7 @@ durationSelect.addEventListener("change", () => {
 
 const technologyCheckboxes = document.querySelectorAll(
   '.filterPanel input[type="checkbox"]'
-)
+);
 for (const checkbox of technologyCheckboxes) {
   checkbox.checked = chosenTechnologies.includes(checkbox.value);
 }
@@ -357,4 +344,4 @@ function saveSettings() { // Save user settings to localStorage using store.js
   store.selectedWeeks = durationSelect.value;
 
   store.save(); // Save the store object to localStorage
-  }
+}
