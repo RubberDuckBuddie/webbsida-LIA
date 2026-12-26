@@ -1,11 +1,11 @@
-
 import store from "./store.js";
 import { formReader } from "./formReader.js";
 
-
-export function renderLocationForm(onLocationSubmit) {  //Creates a function that takes a callback function as an argument.
+//Creates a function that takes a callback function as an argument.
+export function renderLocationForm(onLocationSubmit) {  
 
   //Creates a form where the user can write their location and press search.
+  //Also gives the user a drop-down list of all counties in Sweden.
   let html = `<form class="searchLocation"><label>Vilken stad bor du i?
   <input type="text" name="location" required></label><br>
   <label >Vilket län bor du i?
@@ -37,53 +37,62 @@ export function renderLocationForm(onLocationSubmit) {  //Creates a function tha
   <button type="submit" class="submit">Sök</button></form> 
   <p class="locationMessage"></p>`;
 
-  document.querySelector(".userAdress").innerHTML = html; //grabs the element with the class "userAdress in HTML and replaces the contents in the element with the above HTML code."
+  //grabs the element with the class "userAdress in HTML and 
+  //replaces the contents in the element with the above HTML code."
+  document.querySelector(".userAdress").innerHTML = html; 
 
-  document.querySelector('input[name="location"]').value = store.location || ""; //Sets the value of the input field to the stored location if it exists, otherwise sets it to an empty string.
+  //Sets the value of the input field to the stored location 
+  //if it exists, otherwise sets it to an empty string.
+  document.querySelector('input[name="location"]').value = store.location || ""; 
 
   document.querySelector('select[name="county"]').value = store.county || "";
 
-  document.querySelector(".searchLocation").addEventListener("submit", formReader(async (formData) => {  //grabs the element with class "searchLocation" and listens for the event "submit".
+  //grabs the element with class "searchLocation" and 
+  //listens for the event "submit".
+  document.querySelector(".searchLocation").addEventListener("submit", formReader(async (formData) => { 
 
-    document.querySelector(".locationMessage").textContent = "";
+  document.querySelector(".locationMessage").textContent = "";
 
-    store.location = formData.location.trim().toLowerCase();  // gives the value from the input with the name "location" to store.
-    store.county = formData.county
-    store.save();  //Saves the location object in store/localStorage.
+  // gives the value from the input with the name "location" to store.
+  //also gives a fair copmarison of data with trim() toLowerCase()-
+  store.location = formData.location.trim().toLowerCase();  
+  store.county = formData.county
 
-    const cityFound = await geocoding(); //calling the function below, if a valid result/input was found
+  //Saves the location object in store.
+  store.save(); 
 
-    if (cityFound) {
-      onLocationSubmit(store.location); //Calls the callback function with the location as an argument.
-    }
+  //calling the function below, if a valid result/input was found
+  const cityFound = await geocoding(); 
+
+  //Calls the callback function with the location as an argument.
+  if (cityFound) {
+    onLocationSubmit(store.location); 
+  }
 
   }));
 }
 
-
-//function that connects geocoding api to search for the coordinates for the city with try catch
+//function that connects geocoding api Open-Meteo to search for
+//the coordinates for the city with try catch.
 async function geocoding() {
   try {
     const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${store.location},${store.county}&count=10&language=en&format=json&countryCode=SE`);
 
     if (!response.ok) {
       let html = `<h1>Något gick fel :/</h1>`;
-
       document.querySelector(".searchLocation").innerHTML = html;
     }
+
     else {
       let geocodeFile = await response.json();
     
-
       // Checks that geocodeFile.results is not undefined.
-      // Catches errors like made up city names (for example: Rasjdhjehf)
+      // Catches errors like made up city names (for example: Tomteland)
       // Or errors where we get a result back, but its empty
       if (!geocodeFile.results || geocodeFile.results.length === 0) {
         showMessage("Ingen stad med det namnet hittades");
         return false; //No city was found, don't save it to store
       }
-
-  
 
       let matchCityAndCounty = compareCityAndCounty(geocodeFile.results);
 
@@ -93,16 +102,18 @@ async function geocoding() {
       }
 
       store.coordinates = {
-        //latitude: geocodeFile.results[0].latitude,  //goes to the api, their array is called results, it collects the information from the first element and looks for latitude.
-        //longitude: geocodeFile.results[0].longitude
 
-        lat: geocodeFile.results[0].latitude, //Bug fix, changed the coordinate property names from latitude and longitude to lat and lng to ensure compatibility with the distance calculator.
+        //goes to the api, their array is called results, it collects the 
+        //information from the first element and looks for latitude.
+        //Use lat and lng to ensure compatibility with the distance calculator.
+        lat: geocodeFile.results[0].latitude, 
         lng: geocodeFile.results[0].longitude
       };
 
-      store.save(); //saves the above coordinates in store.js
+      store.save(); 
 
-      return true; //A city was found, save it to the store     
+      //A city was found, save it to the store  
+      return true;    
     }
   }
 
@@ -112,7 +123,7 @@ async function geocoding() {
 
     document.querySelector(".searchLocation").innerHTML = html;
 
-    return false; //Something went wrong, don't save
+    return false; //Gives the user an error message.
   }
 }
 
@@ -121,7 +132,7 @@ function showMessage(message) {
   const messageElement =
     document.querySelector(".locationMessage");
 
-  messageElement.textContent = message;
+    messageElement.textContent = message;
 
   setTimeout(() => {
     messageElement.textContent = "";
