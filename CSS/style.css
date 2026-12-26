@@ -508,6 +508,14 @@ to make it more readable on smaller screens */
   .filterButton,
   .searchLocation .submit {
     align-self: flex-start;
+    margin: 0;
+  }
+
+  .locationMessage {
+    min-height: 1.5rem;
+    font-size: 1rem;
+    margin: 0;
+    margin-top: 1rem;
   }
 }
 
