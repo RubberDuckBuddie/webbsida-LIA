@@ -356,7 +356,6 @@ to make it more readable on smaller screens */
 #previousLIACards .card {
   text-align: left;
   overflow-wrap: anywhere;
-  /* border: 1px solid #365fa8; */
   border-left-width: 4px;
   padding-bottom: 12px;
   margin: 0;
