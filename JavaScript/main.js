@@ -22,7 +22,7 @@ if (maxDistance !== null) {
   distanceSelect.value = maxDistance; // Set the select value to the stored maxDistance if it exists
 }
 
-distanceSelect.addEventListener("change", function() {
+distanceSelect.addEventListener("change", function () {
   if (distanceSelect.value === "") {
     maxDistance = null; // Reset to null if no distance is selected
   } else {
@@ -133,7 +133,7 @@ clearFilterButton.addEventListener("click", () => {
 
   // Updates the internships shown
   showFilteredInternships();
-})
+});
 
 // ---------------- Create internship cards ------------------
 
@@ -180,7 +180,7 @@ function createInternshipCard(internship) {
     </article>
   `).join('');
 }
-  
+
 function renderSavedListings() {
   const favoriteIds = store.favoriteIds || [];
 
@@ -199,30 +199,30 @@ function expiredInternships() {
 
   //makes the date avalible until 00.00 at midnight for 
   // the next date.
-    let today = new Date();
-    today.setHours(0, 0, 0, 0); 
+  let today = new Date();
+  today.setHours(0, 0, 0, 0);
 
   //filters through the internships individual 
   //object and only shows what is returned true.
-    internships = internships.filter(internship => {  
+  internships = internships.filter(internship => {
 
-      //Compares the todays date to the expiry date of the deadline
-      let deadline = new Date(internship.applicationDeadline);
-      return deadline >= today; 
-    });
+    //Compares the todays date to the expiry date of the deadline
+    let deadline = new Date(internship.applicationDeadline);
+    return deadline >= today;
+  });
 }
 
 // ---------------- Log distances ------------------
 
 // Store the original list of internships for distance calculations
 // Stores the users's home location, set when a city is found.
-let homeLocation = store.coordinates || null; 
+let homeLocation = store.coordinates || null;
 
-function logDistances() { 
-  homeLocation = store.coordinates || null; 
- 
+function logDistances() {
+  homeLocation = store.coordinates || null;
+
   // Draw the cards again with the filter 
-  applyAllFilters(); 
+  applyAllFilters();
 }
 
 // Show the internship if its remote, if no max 
@@ -249,18 +249,15 @@ function showFilteredInternships() {
     return shouldShowInternship(internship, distance);
   });
 
-    // Show results from all filters
-    document.querySelector("#internshipCards").innerHTML =
+  // Show results from all filters
+  document.querySelector("#internshipCards").innerHTML =
     createInternshipCard(filtered);
 
   updateTabHitCount();
 }
 
-// Grabs the card element
-const cardContainer = document.querySelector(".cardInternship");
-
-// Listens for clicks on the internship cards
-cardContainer.addEventListener("click", (event) => {
+// Listens for clicks to save notes in both tabs.
+document.addEventListener("click", (event) => {
 
   // Click for saving note 
   const button = event.target.closest(".saveNoteButton");
@@ -304,7 +301,7 @@ durationSelect.addEventListener("change", () => {
 
 const technologyCheckboxes = document.querySelectorAll(
   '.filterPanel input[type="checkbox"]'
-)
+);
 for (const checkbox of technologyCheckboxes) {
   checkbox.checked = chosenTechnologies.includes(checkbox.value);
 }
@@ -347,4 +344,4 @@ function saveSettings() { // Save user settings to localStorage using store.js
   store.selectedWeeks = durationSelect.value;
 
   store.save(); // Save the store object to localStorage
-  }
+}
