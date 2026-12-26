@@ -111,7 +111,6 @@ and groups them together for a more professional look */
   border-top: 1px solid #d5dfef;
 }
 
-
 /* ---------- Filtering -------- */
 
 .filterButton,
@@ -218,7 +217,6 @@ main {
   min-height: 44px;
 }
 
-
 /* ----------- body ----------- */
 
 /* Styling for the internship cards in body*/
@@ -254,7 +252,7 @@ main {
   cursor: pointer;
 }
 
-.bookmarkButton+h3 {
+.bookmarkButton + h3 {
   padding-right: 2.5rem;
 }
 
@@ -288,7 +286,6 @@ to make it more readable on smaller screens */
 #savedListingMessage {
   text-align: center;
   margin-top: 1rem;
-
 }
 
 /* Layout for the previous LIA form */
@@ -445,37 +442,36 @@ to make it more readable on smaller screens */
 
 /* Add styling for really small screens */
 @media (max-width: 398px) {
-main, body {
-  font-size:1.0rem;
-  
-}
- .sectionHeading{
-font-size:1.35rem;
-min-height:2.4rem;
-text-align: center;
- }
+  main,
+  body {
+    font-size: 1rem;
+  }
+  .sectionHeading {
+    font-size: 1.35rem;
+    min-height: 2.4rem;
+    text-align: center;
+  }
 
- .previousLIAForm button,
- #togglePreviousLIAForm {
-  min-height:2.6rem;
-  font-size: 1rem;
- }
-h2 {
-  font-size: 1;
-}
+  .previousLIAForm button,
+  #togglePreviousLIAForm {
+    min-height: 2.6rem;
+    font-size: 1rem;
+  }
+  h2 {
+    font-size: 1rem;
+  }
 
-.clearFilter,
-.applyFilter  {
-display: flex;
-hyphens: auto;
-max-width: 6.5rem;
-min-width: 3rem;
-}
+  .clearFilter,
+  .applyFilter {
+    display: flex;
+    hyphens: auto;
+    max-width: 6.5rem;
+    min-width: 3rem;
+  }
 }
 
 /* Adaptations for medium sized screens, makes the header appear in columns  */
 @media (min-width: 510px) {
-
   .search-controls {
     display: flex;
     flex-direction: column;
@@ -484,8 +480,8 @@ min-width: 3rem;
   }
 
   .distanceFilter,
-  .search-controls>div:nth-child(2),
-  .searchLocation>label {
+  .search-controls > div:nth-child(2),
+  .searchLocation > label {
     display: grid;
     grid-template-columns: 13rem minmax(0, 15rem); /*This value changes the width of the columns in the grid*/
     align-items: center;
@@ -513,12 +509,10 @@ min-width: 3rem;
   .searchLocation .submit {
     align-self: flex-start;
   }
-
 }
 
 /* changes layout based on screen-size */
 @media (min-width: 768px) {
-
   .cardInternship,
   #savedListingsCards,
   #savedListingsSection {
@@ -553,7 +547,6 @@ min-width: 3rem;
 }
 
 @media (min-width: 1024px) {
-
   .cardInternship,
   #savedListingsCards,
   #savedListingsSection {
